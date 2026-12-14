@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>西子灣選課平台</title>
+<meta name="claude:search" content="中山大學選課平台的互動原型，依校方規則設計：初選1通識點數（每類100點）、初選2與加退選志願序、必修保留，並檢查衝堂、先修與學分上下限。校方管理端顯示各課程預選人數、超額課程與錄取比序說明。類似選課模擬器與教務數據儀表板，資料為示意。">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef4f6;--surface:#fff;--ink:#10222b;--muted:#5b7280;--line:#d3e0e5;--sea:#0b5d7a;--sea-soft:#d6ebf2;--warn:#c2410c;--warn-soft:#fde8dc;--ok:#1b7f5c;
+--c1:#cfe8f1;--c2:#d9efd9;--c3:#fbe7c6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b21;--surface:#14262e;--ink:#e6f0f3;--muted:#8fa7b2;--line:#27424d;--sea:#5cc0e0;--sea-soft:#17394a;--warn:#ff9c6b;--warn-soft:#44241a;--ok:#5fd0a2;--c1:#1d4254;--c2:#1f4a34;--c3:#52401c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1b21;--surface:#14262e;--ink:#e6f0f3;--muted:#8fa7b2;--line:#27424d;--sea:#5cc0e0;--sea-soft:#17394a;--warn:#ff9c6b;--warn-soft:#44241a;--ok:#5fd0a2;--c1:#1d4254;--c2:#1f4a34;--c3:#52401c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+header{padding:20px 16px 8px;max-width:1100px;margin:auto}
+h1{font-size:1.5rem;margin:0 0 2px;letter-spacing:.02em}
+header p{margin:0;color:var(--muted);font-size:.9rem}
+main{max-width:1100px;margin:auto;padding:8px 16px 32px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){main{grid-template-columns:340px 1fr}}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+h2{font-size:1rem;margin:0 0 10px}
+.stats{display:grid;gap:10px}
+.bar{height:8px;background:var(--sea-soft);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sea);transition:width .25s}
+.bar.over i{background:var(--warn)}
+.row{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button,input{font:inherit;color:inherit}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--surface)}
+input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.list{display:grid;gap:8px;margin-top:8px;max-height:420px;overflow:auto}
+.course{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:none;text-align:left;cursor:pointer;width:100%}
+.course[aria-pressed="true"]{border-color:var(--sea);background:var(--sea-soft)}
+.course small{color:var(--muted);display:block}
+.course.clash{border-color:var(--warn)}
+.tag{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.warn{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:.88rem;margin-bottom:10px}
+.ok{color:var(--ok);font-size:.88rem;margin-bottom:10px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;table-layout:fixed}
+th,td{border:1px solid var(--line);height:42px;padding:2px;font-size:.75rem;text-align:center;vertical-align:middle}
+th{background:var(--sea-soft);font-weight:600}
+th:first-child,td:first-child{width:38px;color:var(--muted)}
+.cell{border-radius:5px;padding:2px 3px;line-height:1.25;height:100%;display:flex;align-items:center;justify-content:center}
+.t0{background:var(--c1)}.t1{background:var(--c2)}.t2{background:var(--c3)}
+.cell.bad{outline:2px solid var(--warn)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{border:1px solid var(--sea);color:var(--sea);background:none;border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn.fill{background:var(--sea);color:var(--surface)}
+.note{color:var(--muted);font-size:.8rem;margin-top:12px}
+
+.tabs{display:flex;gap:6px;max-width:1100px;margin:auto;padding:0 16px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:8px 8px 0 0;padding:8px 16px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--sea);color:var(--surface);border-color:var(--sea)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px}
+.card b{font-size:1.5rem;display:block}
+.card span{color:var(--muted);font-size:.82rem}
+.full{grid-column:1/-1}
+.dt{width:100%;min-width:480px;table-layout:auto}
+.dt th,.dt td{height:auto;padding:6px 8px;text-align:left;font-size:.85rem}
+.badge{border-radius:999px;padding:1px 10px;font-size:.78rem;white-space:nowrap}
+.b-r{background:var(--warn-soft);color:var(--warn)}.b-g{background:var(--sea-soft);color:var(--ok)}.b-y{background:var(--c3)}
+.miss{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 8px}
+.dbar{height:10px;background:var(--sea-soft);border-radius:5px;position:relative;min-width:120px}
+.dbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--sea)}
+.dbar i.hot{background:var(--warn)}.dbar i.cold{background:var(--muted)}
+
+
+.pt{display:flex;align-items:center;gap:4px}
+.pt input{width:54px;text-align:center;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.mini{border:1px solid var(--line);background:none;border-radius:6px;min-width:30px;padding:3px 8px;cursor:pointer}
+.mini:disabled{opacity:.4;cursor:default}
+.catc{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0 2px;margin-top:8px;border-top:1px solid var(--line)}
+.crow small,.wrow small{color:var(--muted);display:block}
+.wrow{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-bottom:6px}
+.wrow.clash{border-color:var(--warn)}
+.grow{flex:1;min-width:0}
+.num{font-weight:600;min-width:1.8em;color:var(--sea)}
+.rules{margin:0;padding-left:1.2em;font-size:.88rem}
+.rules li{margin-bottom:4px}
+
+.ocard{border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0 4px;background:var(--surface);display:grid;gap:8px}
+.otp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.otile{border-radius:8px;padding:12px 6px;text-align:center;font-size:.8rem;font-weight:600;line-height:1.25}
+.otile.t0{background:var(--c1)}.otile.t1{background:var(--c2)}.otile.t2{background:var(--c3)}
+.ogr{display:flex;gap:2px;border-radius:6px;overflow:hidden}
+.oseg{font-size:.72rem;padding:4px 6px;text-align:center;white-space:nowrap;overflow:hidden;min-width:0}
+.oseg.g0{background:var(--sea);color:var(--surface)}.oseg.g1{background:var(--ok);color:var(--surface)}.oseg.g2{background:var(--sea-soft)}
+.citem{display:grid;gap:0}
+.crowx{display:flex;gap:6px;align-items:stretch}
+.crowx .course{flex:1;min-width:0}
+.dropz{border:2px dashed var(--line);border-radius:8px;padding:14px;text-align:center;color:var(--muted);font-size:.88rem}
+.over{outline:2px dashed var(--sea);outline-offset:2px;background:var(--sea-soft)}
+.course[draggable="true"],.wrow[draggable="true"]{cursor:grab}
+
+</style>
+</head>
+<body>
+<header>
+<h1>西子灣選課平台</h1>
+<p>學生端輔助點數與志願序，校方端處理選課行政流程。依中山大學選課規則設計，示意資料。</p>
+</header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<main id="app"></main>
+<script>
+var G=['國家語言','英語文','跨院選修','博雅','服務學習','運動與健康'];
+var T=['必修','專業選修','通識'];
+var DAYS=['一','二','三','四','五'],MIN=15,MAX=25;
+var C=[
+{id:'CSE210',n:'資料結構',cr:3,t:0,d:2,p:[1,3],te:'林老師',cap:50,base:49,pre:'CSE101'},
+{id:'CSE220',n:'離散數學',cr:3,t:0,d:4,p:[2,4],te:'陳老師',cap:50,base:46},
+{id:'MATH12',n:'微積分（二）',cr:3,t:0,d:3,p:[2,4],te:'王老師',cap:70,base:58,pre:'MATH11'},
+{id:'PHY110',n:'普通物理',cr:3,t:0,d:4,p:[5,7],te:'張老師',cap:60,base:41},
+{id:'CSE330',n:'演算法',cr:3,t:1,d:5,p:[2,4],te:'黃老師',cap:45,base:44,pre:'CSE210'},
+{id:'CSE345',n:'資料庫系統',cr:3,t:1,d:1,p:[3,5],te:'李老師',cap:45,base:47,pre:'CSE210'},
+{id:'CSE360',n:'人機互動',cr:3,t:1,d:2,p:[2,4],te:'吳老師',cap:40,base:14,pre:'CSE101'},
+{id:'CSE372',n:'機器學習導論',cr:3,t:1,d:3,p:[6,8],te:'周老師',cap:40,base:63,pre:'CSE210'},
+{id:'GL101',n:'進階英文閱讀',cr:2,t:2,g:1,d:1,p:[3,4],te:'劉老師',cap:30,base:44},
+{id:'GL102',n:'英語聽講',cr:2,t:2,g:1,d:5,p:[6,7],te:'林老師',cap:30,base:22},
+{id:'GN101',n:'中文思辨與表達',cr:2,t:2,g:0,d:1,p:[5,6],te:'周老師',cap:60,base:41},
+{id:'GN102',n:'台灣閩南語',cr:2,t:2,g:0,d:3,p:[5,6],te:'蘇老師',cap:30,base:22},
+{id:'GX101',n:'海洋與人類文明',cr:2,t:2,g:2,d:1,p:[7,8],te:'鄭老師',cap:80,base:77},
+{id:'GX102',n:'永續發展與社會',cr:2,t:2,g:2,d:3,p:[3,4],te:'曾老師',cap:80,base:70},
+{id:'GX103',n:'當代藝術賞析',cr:2,t:2,g:2,d:5,p:[2,3],te:'蔡老師',cap:80,base:9},
+{id:'GB101',n:'哲學與生活',cr:2,t:2,g:3,d:1,p:[1,2],te:'許老師',cap:80,base:31},
+{id:'GB102',n:'台灣歷史與文化',cr:2,t:2,g:3,d:5,p:[8,9],te:'賴老師',cap:80,base:66},
+{id:'GS101',n:'社區服務學習',cr:2,t:2,g:4,d:3,p:[8,9],te:'葉老師',cap:60,base:25},
+{id:'GS102',n:'校園志工服務',cr:2,t:2,g:4,d:2,p:[8,9],te:'何老師',cap:60,base:12},
+{id:'GH101',n:'游泳',cr:1,t:2,g:5,d:4,p:[8,9],te:'羅老師',cap:30,base:38},
+{id:'GH102',n:'瑜珈',cr:1,t:2,g:5,d:2,p:[6,7],te:'簡老師',cap:30,base:24},
+{id:'GH103',n:'羽球',cr:1,t:2,g:5,d:5,p:[3,4],te:'江老師',cap:30,base:29}];
+var NAME={CSE101:'計算機概論',MATH11:'微積分（一）'};C.forEach(function(c){NAME[c.id]=c.n});
+var taken=['CSE101','MATH11'];
+var STU=[{y:1,miss:0},{y:1,miss:1},{y:2,miss:2},{y:2,miss:0},{y:2,miss:1},{y:3,miss:3},{y:3,miss:1},{y:3,miss:0},{y:4,miss:4},{y:4,miss:0},{y:4,miss:1}];
+var stage=0,pts={},wish=[],keep={},flash='',note='',q='',filt=-1,role=0,YEAR=2,apps=[],nudged=false,openO={},fullO={},drag=null;
+function resetAll(){stage=0;YEAR=2;pts={};wish=[];keep={};C.forEach(function(c){if(c.t===0)keep[c.id]=true});flash='';note='';q='';filt=-1;role=0;apps=mkApps();nudged=false;openO={};fullO={};drag=null}
+resetAll();
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function sec(title){var s=el('section');if(title)s.appendChild(el('h2',null,title));return s}
+function bar(label,v,max,over){var w=el('div');var r=el('div','row');r.appendChild(el('span',null,label));r.appendChild(el('span',null,v+' / '+max));
+var b=el('div','bar'+(over?' over':''));var i=el('i');i.style.width=Math.min(100,v/max*100)+'%';b.appendChild(i);w.appendChild(r);w.appendChild(b);return w}
+function byId(id){return C.filter(function(c){return c.id===id})[0]}
+function met(c){return !c.pre||taken.indexOf(c.pre)>-1}
+function clash(a,b){return a.d===b.d&&a.p[0]<=b.p[1]&&b.p[0]<=a.p[1]}
+function when(c){return '週'+DAYS[c.d-1]+' 第'+c.p[0]+'–'+c.p[1]+'節'}
+function cand(){return C.filter(function(c){return c.t===0?keep[c.id]:(c.t===2&&pts[c.id]>0)||wish.indexOf(c.id)>-1})}
+function pairs(l){var r=[];for(var i=0;i<l.length;i++)for(var j=i+1;j<l.length;j++)if(clash(l[i],l[j]))r.push([l[i],l[j]]);return r}
+function catSum(g){return C.filter(function(c){return c.t===2&&c.g===g}).reduce(function(s,c){return s+(pts[c.id]||0)},0)}
+function catCnt(g){return C.filter(function(c){return c.t===2&&c.g===g&&pts[c.id]>0}).length}
+function overPts(){return G.some(function(n,i){return catSum(i)>100})}
+function comp(c){var r=c.base/c.cap;return r>=1?'競爭激烈':r>=0.8?'偏熱':'名額充裕'}
+function refr(c){var r=c.base/c.cap,lo=Math.min(95,Math.round(r*70/5)*5);return [lo,Math.min(100,lo+25)]}
+function demand(c){return c.base+(cand().indexOf(c)>-1?1:0)}
+var SH={2:.2,3:.35,4:.45};
+function p0(c){var d=demand(c);return d<=c.cap?100:Math.round(c.cap/d*100)}
+function padj(c){var d=demand(c);if(d<=c.cap)return 100;
+if(c.t===2&&stage===0){var v=pts[c.id]||0;if(!v)return null;var r=refr(c),lo=r[0],hi=r[1];if(v>=hi)return 90;if(v>=lo)return Math.round(50+(v-lo)/Math.max(1,hi-lo)*40);return Math.max(3,Math.round(v/Math.max(1,lo)*45))}
+if(c.t===1){var up=0;[2,3,4].forEach(function(y){if(y>YEAR)up+=SH[y]});return Math.max(0,Math.min(100,Math.round((c.cap-d*up)/(d*SH[YEAR])*100)))}
+return p0(c)}
+function risk(p){return p>=80?['b-g','低風險']:p>=50?['b-y','中風險']:['b-r','高風險']}
+function probText(c){return c.t===1?'只看人數 '+p0(c)+'%｜依年級 '+padj(c)+'%':'只看人數 '+p0(c)+'%'}
+function confl(i){var c=byId(wish[i]);
+for(var j=0;j<i;j++)if(clash(c,byId(wish[j])))return '與志願 '+(j+1)+' 衝堂，志願 '+(j+1)+' 選上時此志願會落空';
+var k=C.filter(function(x){return x.t===0&&keep[x.id]&&clash(c,x)})[0];if(k)return '與必修「'+k.n+'」衝堂，會保留必修，此志願落空';
+var g=C.filter(function(x){return x.t===2&&pts[x.id]>0&&x.id!==c.id&&clash(c,x)})[0];if(g)return '與初選 1 的「'+g.n+'」衝堂';return ''}
+function setPt(c,v){v=Math.max(0,Math.min(100,Math.round(v)||0));
+if(v>0&&!pts[c.id]&&catCnt(c.g)>=3){flash='「'+G[c.g]+'」每類最多填三門，請先把其他課的點數歸零。';draw();return}
+flash='';note='';if(v>0)pts[c.id]=v;else delete pts[c.id];draw()}
+function ptCtl(c){var w=el('div','pt'),v=pts[c.id]||0;
+var m=el('button','mini','−');m.setAttribute('aria-label','減 10 點：'+c.n);m.disabled=v<=0;m.onclick=function(){setPt(c,v-10)};
+var i=el('input');i.type='number';i.min=0;i.max=100;i.step=5;i.value=v;i.setAttribute('aria-label',c.n+' 點數');i.onchange=function(){setPt(c,Number(i.value))};
+var p=el('button','mini','+');p.setAttribute('aria-label','加 10 點：'+c.n);p.disabled=v>=100;p.onclick=function(){setPt(c,v+10)};
+w.appendChild(m);w.appendChild(i);w.appendChild(p);return w}
+var OUT={
+CSE210:[['陣列與鏈結','樹與圖','排序與搜尋'],[30,40,30],'lin'],
+CSE220:[['邏輯與證明','集合與關係','圖論基礎'],[35,40,25],'chen'],
+MATH12:[['多變數函數','重積分','級數'],[35,40,25],'wang'],
+PHY110:[['力學','熱學','波動'],[30,40,30],'zhang'],
+CSE330:[['分治與動態規劃','貪婪法','複雜度分析'],[30,40,30],'huang'],
+CSE345:[['關聯式模型','SQL 查詢','交易與索引'],[25,35,40],'lee'],
+CSE360:[['使用者研究','原型設計','可用性評估'],[0,30,70],'wu'],
+CSE372:[['監督式學習','模型評估','神經網路入門'],[30,30,40],'zhou'],
+GN101:[['論證與寫作','口語表達','資料閱讀'],[0,30,70],'zhou2'],
+GN102:[['生活會話','語音與拼音','文化與歌謠'],[20,30,50],'su'],
+GL101:[['學術文章閱讀','摘要與寫作','字彙策略'],[30,30,40],'liu'],
+GL102:[['聽力策略','簡報口說','小組討論'],[0,30,70],'lin2'],
+GX101:[['海洋史','港口與貿易','環境議題'],[30,40,30],'zheng'],
+GX102:[['永續目標','能源與氣候','社區行動'],[0,40,60],'zeng'],
+GX103:[['藝術流派','展覽參訪','作品評論'],[0,50,50],'cai'],
+GB101:[['倫理學','知識論','生活議題討論'],[30,40,30],'xu'],
+GB102:[['原住民與移民','殖民與現代化','當代社會'],[30,40,30],'lai'],
+GS101:[['服務規劃','社區實作','反思報告'],[0,0,100],'ye'],
+GS102:[['服務時數','場域實作','心得分享'],[0,0,100],'he'],
+GH101:[['水中安全','基本泳姿','體能訓練'],[0,0,100],'luo'],
+GH102:[['呼吸與伸展','基礎體位','放鬆練習'],[0,0,100],'jian'],
+GH103:[['握拍與步法','發球與擊球','雙打戰術'],[0,0,100],'jiang']};
+var OLAB=['期中','期末','平時'];
+function outl(c){var o=OUT[c.id]||[['主題一','主題二','主題三'],[30,40,30],'teacher'];return {tp:o[0],gr:o[1],em:o[2]+'@example.edu.tw'}}
+function outBtn(c){var b=el('button','mini',openO[c.id]?'收起大綱':'大綱');b.setAttribute('aria-expanded',String(!!openO[c.id]));b.setAttribute('aria-label',(openO[c.id]?'收起':'查看')+'課程大綱：'+c.n);b.onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();openO[c.id]=!openO[c.id];draw()};return b}
+function outCard(c){var o=outl(c),w=el('div','ocard'),tp=el('div','otp'),gb=el('div','ogr'),parts=[];
+o.tp.forEach(function(t,i){tp.appendChild(el('span','otile t'+i,t))});
+o.gr.forEach(function(v,i){if(v>0){var s=el('span','oseg g'+i,OLAB[i]+' '+v+'%');s.style.flex=String(v);gb.appendChild(s);parts.push(OLAB[i]+v+'%')}});
+w.setAttribute('role','group');w.setAttribute('aria-label',c.n+' 課程大綱摘要：主題 '+o.tp.join('、')+'；評分 '+parts.join('、'));
+w.appendChild(tp);w.appendChild(gb);w.appendChild(el('small',null,'教師信箱：'+o.em+'（示意）'));
+var fb=el('button','mini',fullO[c.id]?'收合完整大綱':'看完整大綱');fb.style.justifySelf='start';fb.onclick=function(){fullO[c.id]=!fullO[c.id];draw()};w.appendChild(fb);
+if(fullO[c.id])w.appendChild(el('p','note','第 1–8 週：'+o.tp[0]+'、'+o.tp[1]+'。第 9–16 週：'+o.tp[2]+'與期末作業。（示意內容，正式版顯示教師上傳的完整大綱）'));
+return w}
+function addWishAt(id,pos){var c=byId(id);if(!c||c.t===0)return;
+if(!met(c)){flash='「'+c.n+'」需先修過「'+NAME[c.pre]+'」，目前無法加入志願。';draw();return}
+var ix=wish.indexOf(id);if(ix>-1){wish.splice(ix,1);if(pos!=null&&ix<pos)pos--}else if(wish.length>=20){flash='志願序最多 20 門。';draw();return}
+if(pos==null||pos>wish.length)pos=wish.length;wish.splice(pos,0,id);flash='';note='';draw()}
+function dz(x,fn){x.ondragover=function(e){e.preventDefault();if(x.className.indexOf(' over')<0)x.className+=' over'};
+x.ondragleave=function(){x.className=x.className.replace(' over','')};
+x.ondrop=function(e){e.preventDefault();x.className=x.className.replace(' over','');if(drag){var d=drag.id;drag=null;fn(d)}}}
+
+function stage1(L){G.forEach(function(gn,gi){var sum=catSum(gi),box=el('div','catc');
+box.appendChild(bar(gn+(sum>100?'（超過 100 點）':'（每類 100 點、最多三門）'),sum,100,sum>100));
+C.filter(function(c){return c.t===2&&c.g===gi}).forEach(function(c){var r=el('div','crow'),l=el('div'),rg=refr(c);
+l.appendChild(el('strong',null,c.n));l.appendChild(el('small',null,c.te+'｜'+when(c)+'｜'+c.cr+' 學分'));
+l.appendChild(el('small',null,'只看人數：'+p0(c)+'%（點選 '+demand(c)+' / 名額 '+c.cap+'）'));
+var ad=padj(c),sm=el('small',null,ad==null?'依你的點數：配點後顯示':'依你的點數：約 '+ad+'%');if(ad!=null){var rk=risk(ad),bg=el('span','badge '+rk[0],rk[1]);bg.style.marginLeft='6px';sm.appendChild(bg)}l.appendChild(sm);
+l.appendChild(el('small',null,'參考投點 '+rg[0]+'–'+rg[1]+'（模擬）'));var ob=outBtn(c);ob.style.marginTop='6px';l.appendChild(ob);r.appendChild(l);r.appendChild(ptCtl(c));box.appendChild(r);if(openO[c.id])box.appendChild(outCard(c))});
+L.appendChild(box)})}
+function swap(i,j){var t=wish[i];wish[i]=wish[j];wish[j]=t;flash='';note='';draw()}
+function stage2(L){var inp=el('input');inp.type='search';inp.placeholder='搜尋課名或老師';inp.value=q;inp.setAttribute('aria-label','搜尋課程');
+var ch=el('div','chips'),fv=[-1,1,2];['全部','專業選修','通識'].forEach(function(n,i){var b=el('button','chip',n);b.setAttribute('aria-pressed',String(filt===fv[i]));b.onclick=function(){filt=fv[i];draw()};ch.appendChild(b)});
+var list=el('div','list');
+function fill(){list.innerHTML='';C.filter(function(c){return c.t!==0&&(filt<0||c.t===filt)&&(!q||c.n.indexOf(q)>-1||c.te.indexOf(q)>-1)}).forEach(function(c){
+var ix=wish.indexOf(c.id),ok=met(c),x=el('div','course');x.setAttribute('role','button');x.tabIndex=0;x.draggable=true;x.setAttribute('aria-label',c.n+'，點一下加入志願，或拖曳到志願序');x.ondragstart=function(e){drag={id:c.id};try{e.dataTransfer.setData('text/plain',c.id);e.dataTransfer.effectAllowed='move'}catch(_){}};x.ondragend=function(){drag=null};x.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();x.onclick()}};x.setAttribute('aria-pressed',String(ix>-1));if(!ok)x.classList.add('clash');
+var l=el('div');l.appendChild(el('strong',null,c.n));l.appendChild(el('small',null,T[c.t]+(c.t===2?'・'+G[c.g]:'')+'｜'+c.te+'｜'+when(c)));l.appendChild(el('small',null,probText(c)));x.appendChild(l);
+x.appendChild(el('span','tag',!ok?'先修未過':ix>-1?'志願 '+(ix+1):c.cr+' 學分'));
+x.onclick=function(){note='';if(ix>-1){wish.splice(ix,1);flash=''}else if(!ok){flash='「'+c.n+'」需先修過「'+NAME[c.pre]+'」，目前無法加入志願。'}else if(wish.length>=20){flash='志願序最多 20 門。'}else{wish.push(c.id);flash=''}draw()};var it=el('div','citem'),rw=el('div','crowx');rw.appendChild(x);rw.appendChild(outBtn(c));it.appendChild(rw);if(openO[c.id])it.appendChild(outCard(c));list.appendChild(it)});
+if(!list.children.length)list.appendChild(el('p','note','找不到符合的課程，試試其他關鍵字或選「全部」。'))}
+inp.oninput=function(){q=inp.value.trim();fill()};fill();L.appendChild(inp);L.appendChild(ch);L.appendChild(list);
+var h=el('h2',null,'我的志願序（'+wish.length+' / 20）');h.style.marginTop='16px';L.appendChild(h);
+wish.forEach(function(id,i){var c=byId(id),bad=confl(i),r=el('div','wrow'+(bad?' clash':''));r.appendChild(el('span','num',String(i+1)));
+r.draggable=true;r.ondragstart=function(){drag={id:id}};r.ondragend=function(){drag=null};dz(r,function(did){addWishAt(did,i)});var g=el('div','grow');g.appendChild(el('strong',null,c.n));g.appendChild(el('small',null,T[c.t]+'｜'+when(c)+(bad?'｜'+bad:'')));g.appendChild(el('small',null,probText(c)));r.appendChild(g);
+var u=el('button','mini','↑');u.setAttribute('aria-label','志願上移：'+c.n);u.disabled=i===0;u.onclick=function(){swap(i,i-1)};
+var d=el('button','mini','↓');d.setAttribute('aria-label','志願下移：'+c.n);d.disabled=i===wish.length-1;d.onclick=function(){swap(i,i+1)};
+var x=el('button','mini','移除');x.setAttribute('aria-label','移除志願：'+c.n);x.onclick=function(){wish.splice(i,1);flash='';note='';draw()};
+r.appendChild(u);r.appendChild(d);r.appendChild(x);L.appendChild(r)});var dr=el('div','dropz',wish.length?'拖曳課程到這裡，加到志願序最後':'把上方課程拖曳到這裡，或點一下課程加入；越前面越優先');dz(dr,function(did){addWishAt(did)});L.appendChild(dr)}
+function keepSec(R){var S=sec('必修保留確認');S.appendChild(el('p','sub','每階段前先勾選保留，才有必修的優先加選權；未勾選視同未修。'));
+var ch=el('div','chips');C.filter(function(c){return c.t===0}).forEach(function(c){var b=el('button','chip',(keep[c.id]?'已保留｜':'未保留｜')+c.n);b.setAttribute('aria-pressed',String(!!keep[c.id]));b.onclick=function(){keep[c.id]=!keep[c.id];flash='';note='';draw()};ch.appendChild(b)});
+S.appendChild(ch);S.appendChild(el('p','sub','已修：'+taken.map(function(i){return NAME[i]}).join('、')));R.appendChild(S)}
+function checkSec(R){var S=sec('檢查結果'),cs=cand(),tot=cs.reduce(function(s,c){return s+c.cr},0),w=[];
+if(flash)w.push(flash);
+G.forEach(function(n,i){if(catSum(i)>100)w.push('「'+n+'」已分配 '+catSum(i)+' 點，超過 100 點。')});
+pairs(cs).forEach(function(x){w.push('衝堂：'+x[0].n+' 和 '+x[1].n+'（'+when(x[0])+'）。衝堂科目無法同時選上。')});
+C.filter(function(c){return c.t===0&&!keep[c.id]}).forEach(function(c){w.push('「'+c.n+'」未勾選保留，視同未修，會失去必修優先權。')});
+if(tot>MAX)w.push('若全部選上共 '+tot+' 學分，超過 '+MAX+' 學分上限，需申請超修。');
+if(tot<MIN)w.push('目前候選學分 '+tot+'，低於學則下限 '+MIN+'，建議多填志願。');
+S.appendChild(bar('候選學分（下限 '+MIN+'、上限 '+MAX+'）',tot,MAX,tot>MAX));var sp=el('div');sp.style.height='10px';S.appendChild(sp);
+w.forEach(function(m){S.appendChild(el('div','warn',m))});
+if(!w.length)S.appendChild(el('div','ok','目前沒有衝堂，點數與學分都在規定範圍內。'));
+if(note)S.appendChild(el('div','ok',note));R.appendChild(S)}
+function doExport(){flash='';note='';var cs=cand();
+if(!cs.length){note='還沒有候選課程，沒有可匯出的內容。';draw();return}
+if(pairs(cs).length||overPts()){flash='請先解決衝堂或點數超過 100 的問題再匯出。';draw();return}
+var ln=[],kp=C.filter(function(c){return c.t===0&&keep[c.id]});
+if(kp.length)ln.push('必修保留：'+kp.map(function(c){return c.id}).join(', '));
+G.forEach(function(n,i){var a=C.filter(function(c){return c.t===2&&c.g===i&&pts[c.id]>0});if(a.length)ln.push('初選1 '+n+'：'+a.map(function(c){return c.id+' '+pts[c.id]+'點'}).join(', '))});
+if(wish.length)ln.push('志願序：'+wish.map(function(id,i){return (i+1)+'.'+id}).join(' '));
+var txt=ln.join('\n'),show=ln.join('；');
+function ok(){note='已複製，可對照到校方選課系統填寫：'+show;draw()}function no(){note='請手動複製：'+show;draw()}
+try{navigator.clipboard.writeText(txt).then(ok,no)}catch(e){no()}}
+function gridSec(R){var K=sec('候選課表');K.appendChild(el('p','sub','含已保留的必修、有配點的通識，以及志願序中的課。可把課程拖曳到這裡加入志願。'));dz(K,function(did){addWishAt(did)});var cs=cand(),bd={};
+pairs(cs).forEach(function(x){bd[x[0].id]=bd[x[1].id]=1});var w=el('div','tw'),tb=el('table'),h=el('tr');h.appendChild(el('th'));DAYS.forEach(function(d){h.appendChild(el('th',null,'週'+d))});tb.appendChild(h);
+for(var r=1;r<=9;r++){var tr=el('tr');tr.appendChild(el('td',null,r));for(var d=1;d<=5;d++){var td=el('td');cs.filter(function(c){return c.d===d&&r>=c.p[0]&&r<=c.p[1]}).forEach(function(c){td.appendChild(el('div','cell t'+c.t+(bd[c.id]?' bad':''),r===c.p[0]?c.n:''))});tr.appendChild(td)}tb.appendChild(tr)}
+w.appendChild(tb);K.appendChild(w);var tl=el('div','tools');
+var E=el('button','btn fill','匯出選課內容');E.onclick=doExport;
+var X=el('button','btn','清空點數與志願');X.onclick=function(){pts={};wish=[];flash='';note='';draw()};
+var Z=el('button','btn','重置展示');Z.onclick=function(){resetAll();draw()};
+tl.appendChild(E);tl.appendChild(X);tl.appendChild(Z);K.appendChild(tl);R.appendChild(K)}
+function student(a){var L=sec(''),ch=el('div','chips');
+['初選 1：通識點數','初選 2／加退選：志願序'].forEach(function(n,i){var b=el('button','chip',n);b.setAttribute('aria-pressed',String(stage===i));b.onclick=function(){stage=i;flash='';note='';draw()};ch.appendChild(b)});
+var yc=el('div','chips');[2,3,4].forEach(function(y){var b=el('button','chip','示範身分：大'+['','','二','三','四'][y]);b.setAttribute('aria-pressed',String(YEAR===y));b.onclick=function(){YEAR=y;draw()};yc.appendChild(b)});L.appendChild(yc);L.appendChild(ch);L.appendChild(el('p','sub',stage===0?'通識課各類最多填三門、合計 100 點，點數越高越優先。專業課不配點。':'通識與專業共用一份志願序，最多 20 門、不可重複，志願越前面越優先。'));
+L.appendChild(el('p','note','機率為模擬估算。「只看人數」＝名額 ÷ 點選人數；「依你的點數／年級」另外考慮點數高低與年級優先順序。正式版需學校提供點數與名額資料。'));(stage===0?stage1:stage2)(L);a.appendChild(L);
+var R=el('div');R.style.cssText='display:grid;gap:16px;align-content:start';keepSec(R);checkSec(R);gridSec(R);a.appendChild(R)}
+function mkApps(){return [
+{id:1,who:'學生 A（大二）',type:'超修學分',desc:'本學期 25 學分，申請再超修 1 科（3 學分）',k:'over',n:1,st:'待處理'},
+{id:2,who:'學生 B（大三）',type:'超修學分',desc:'申請超修 3 科',k:'over',n:3,st:'待處理'},
+{id:3,who:'學生 C（大二）',type:'棄選',desc:'棄選 1 科（3 學分），棄選後 18 學分',k:'drop',n:1,after:18,floor:15,st:'待處理'},
+{id:4,who:'學生 D（大三）',type:'棄選',desc:'棄選 1 科（3 學分），棄選後 13 學分',k:'drop',n:1,after:13,floor:15,st:'待處理'},
+{id:5,who:'學生 E（大四）',type:'棄選',desc:'棄選 1 科（3 學分），棄選後 12 學分',k:'drop',n:1,after:12,floor:9,st:'待處理'},
+{id:6,who:'學生 F（大一）',type:'選課異常處理',desc:'加選未選上的必修課「微積分（二）」',k:'exc',cond:'must',st:'待處理'},
+{id:7,who:'學生 G（大三）',type:'選課異常處理',desc:'額滿未選上，但已到堂上課，任課教師同意加選',k:'exc',cond:'teacher',st:'待處理'}]}
+function chk(a){
+if(a.k==='over')return a.n<=2?{s:'ok',m:'超修 '+a.n+' 科，在一至二科的範圍內'}:{s:'bad',m:'超修 '+a.n+' 科，超過一至二科的範圍'};
+if(a.k==='drop'){if(a.n>2)return {s:'bad',m:'每學期最多棄選 2 科'};if(a.after<a.floor)return {s:'bad',m:'棄選後 '+a.after+' 學分，低於下限 '+a.floor};return {s:'ok',m:'棄選後 '+a.after+' 學分，不低於下限 '+a.floor}}
+if(a.cond==='must')return {s:'ok',m:'符合異常處理條件：加選未選上之必修課程'};
+return {s:'warn',m:'需附任課教師同意，請承辦人確認'}}
+function setSt(a,v){a.st=v;draw()}
+function admin(a){
+var P=sec('選課申請與簽核');P.className+=' full';var pc=0,oc=0,wc=0,bc=0;
+apps.forEach(function(x){if(x.st!=='待處理')return;pc++;var s2=chk(x).s;if(s2==='ok')oc++;else if(s2==='warn')wc++;else bc++});
+var cs=el('div','cards');[['待處理',pc],['自動檢核通過',oc],['需人工判斷',wc],['不符合規定',bc]].forEach(function(x){var c=el('div','card');c.appendChild(el('b',null,String(x[1])));c.appendChild(el('span',null,x[0]));cs.appendChild(c)});P.appendChild(cs);
+P.appendChild(el('p','sub','學生在線上送出超修、棄選、選課異常處理申請，系統先依選課須知檢核；行政人員只需處理要判斷的案件。示範資料為模擬。'));
+var cl={ok:'b-g',warn:'b-y',bad:'b-r'},lb={ok:'符合',warn:'需人工判斷',bad:'不符合'};
+apps.forEach(function(x){var c=chk(x),r=el('div','wrow'+(c.s==='bad'&&x.st==='待處理'?' clash':'')),g=el('div','grow');
+g.appendChild(el('strong',null,x.type+'｜'+x.who));g.appendChild(el('small',null,x.desc));
+var sm=el('small',null,'自動檢核：'+c.m),bg=el('span','badge '+cl[c.s],lb[c.s]);bg.style.marginLeft='6px';sm.appendChild(bg);g.appendChild(sm);r.appendChild(g);
+if(x.st==='待處理'){var ok=el('button','mini','核准');ok.setAttribute('aria-label','核准：'+x.who+' '+x.type);ok.disabled=c.s==='bad';ok.onclick=function(){setSt(x,'已核准')};
+var no=el('button','mini','退回');no.setAttribute('aria-label','退回：'+x.who+' '+x.type);no.onclick=function(){setSt(x,'已退回')};r.appendChild(ok);r.appendChild(no)}
+else r.appendChild(el('span','badge '+(x.st==='已核准'?'b-g':'b-r'),x.st));
+P.appendChild(r)});a.appendChild(P);
+var S=sec('選課資料洞察');S.className+=' full';var hot=0,near=0,tot=0;
+C.forEach(function(c){var d=demand(c);tot+=d;if(d>c.cap)hot++;else if(d>=c.cap*0.95)near++});
+var c2=el('div','cards');[['開課數',C.length],['超額課程',hot],['接近額滿',near],['預選總人次',tot]].forEach(function(x){var c=el('div','card');c.appendChild(el('b',null,String(x[1])));c.appendChild(el('span',null,x[0]));c2.appendChild(c)});S.appendChild(c2);
+S.appendChild(el('p','sub','預選人數為模擬資料，會隨學生端的選擇變動；正式版彙整同學在規劃期的選課意向。'));
+var w=el('div','tw'),t=el('table','dt'),h=el('tr');['課程','類別','預選 / 名額','建議'].forEach(function(x){h.appendChild(el('th',null,x))});t.appendChild(h);
+C.slice().sort(function(p1,p2){return demand(p2)/p2.cap-demand(p1)/p1.cap}).forEach(function(c){var d=demand(c),r=el('tr');r.appendChild(el('td',null,c.n));r.appendChild(el('td',null,T[c.t]+(c.t===2?'・'+G[c.g]:'')));
+var td=el('td'),b=el('div','dbar'),i=el('i',d>c.cap*0.95?'hot':d<15?'cold':'');i.style.width=Math.min(100,d/c.cap*100)+'%';b.appendChild(i);td.appendChild(b);td.appendChild(el('small',null,d+' / '+c.cap));r.appendChild(td);
+var o=d>c.cap?['b-r','超額：評估擴增名額或加開班別']:d>=c.cap*0.95?['b-y','接近額滿']:d<15?['b-y','預選人數偏低']:['b-g','正常'],tg=el('td');tg.appendChild(el('span','badge '+o[0],o[1]));r.appendChild(tg);t.appendChild(r)});
+w.appendChild(t);S.appendChild(w);a.appendChild(S);
+var X=sec('擴充模組（第二階段）');X.className+=' full';X.appendChild(el('p','sub','同一個平台逐步加上校方需要的功能，以下為示範，資料為模擬。'));
+var eg=el('div','stats');[['資訊工程學系',58],['電機工程學系',41],['企業管理學系',73]].forEach(function(r){eg.appendChild(bar(r[0]+' 教學意見調查填答進度',r[1],100,false))});X.appendChild(eg);
+var tl=el('div','tools'),nb=el('button','btn','提醒未填答同學（示範）');nb.onclick=function(){nudged=true;draw()};tl.appendChild(nb);X.appendChild(tl);
+if(nudged){var nn=el('div','ok','已排程提醒未填答的同學（示範，不會實際發送）。');nn.style.marginTop='10px';X.appendChild(nn)}
+X.appendChild(el('p','note','畢業審查：依畢業規則自動比對學分，系辦人員只處理例外案件。（規劃中）'));a.appendChild(X)}
+function drawTabs(){var t=document.getElementById('tabs');t.innerHTML='';
+['學生端','校方管理端'].forEach(function(n,i){var b=el('button','tab',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',String(role===i));b.onclick=function(){role=i;draw()};t.appendChild(b)})}
+function draw(){drawTabs();var a=document.getElementById('app');a.innerHTML='';[student,admin][role](a)}
+draw();
+</script>
+</body>
+</html>

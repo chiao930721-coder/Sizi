@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>西子灣選課平台</title>
-<meta name="claude:search" content="中山大學選課平台的互動原型，依校方規則設計：初選1通識點數（每類100點）、初選2與加退選志願序、必修保留，並檢查衝堂、先修與學分上下限。校方管理端顯示各課程預選人數、超額課程與錄取比序說明。類似選課模擬器與教務數據儀表板，資料為示意。">
+<title>如果課以選課系統</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuWmguaenOiqsuS7pSI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyOCIgZmlsbD0iIzBCMkIzRCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNFQUYzRjUiLz48cGF0aCBkPSJNMzkgNjBINTJDNjYgNjAgNjQgMzYgODAgMzZIODgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0YyQjYzMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNTIgNjBDNjYgNjAgNjQgODQgODAgODRIODgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I5RDNEQiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjAuMSAxMyIgc3Ryb2tlLWRhc2hvZmZzZXQ9Ii0xMCIvPjxjaXJjbGUgY3g9Ijk3IiBjeT0iMzYiIHI9IjExIiBmaWxsPSIjRjJCNjMyIi8+PHBhdGggZD0iTTkxLjUgMzYuNWw0IDQgNy04IiBmaWxsPSJub25lIiBzdHJva2U9IiMwQjJCM0QiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI5NyIgY3k9Ijg0IiByPSI5IiBmaWxsPSJub25lIiBzdHJva2U9IiNCOUQzREIiIHN0cm9rZS13aWR0aD0iNCIvPjwvc3ZnPg==">
+<meta name="claude:search" content="中山大學選課系統的互動原型，依校方規則設計：初選1通識點數（每類100點）、初選2與加退選志願序、必修保留，並檢查衝堂、先修與學分上下限。校方管理端顯示各課程預選人數、超額課程與錄取比序說明。類似選課模擬器與教務數據儀表板，資料為示意。">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#eef4f6;--surface:#fff;--ink:#10222b;--muted:#5b7280;--line:#d3e0e5;--sea:#0b5d7a;--sea-soft:#d6ebf2;--warn:#c2410c;--warn-soft:#fde8dc;--ok:#1b7f5c;
@@ -15,7 +16,10 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 header{padding:20px 16px 8px;max-width:1100px;margin:auto}
-h1{font-size:1.5rem;margin:0 0 2px;letter-spacing:.02em}
+h1{font-size:1.5rem;margin:0 0 2px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+h1 .logo{width:40px;height:40px;flex:none}
+h1 .hl{color:#d9961a}
+h1 .sub1{font-size:.95rem;font-weight:500;color:var(--muted);letter-spacing:.06em;align-self:flex-end;margin-bottom:3px}
 header p{margin:0;color:var(--muted);font-size:.9rem}
 main{max-width:1100px;margin:auto;padding:8px 16px 32px;display:grid;gap:16px;grid-template-columns:1fr}
 @media(min-width:900px){main{grid-template-columns:340px 1fr}}
@@ -40,6 +44,8 @@ input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--line);bord
 .tag{font-size:.75rem;color:var(--muted);white-space:nowrap}
 .warn{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:.88rem;margin-bottom:10px}
 .ok{color:var(--ok);font-size:.88rem;margin-bottom:10px}
+.rem{background:var(--c3);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.82rem;margin-top:4px}
+.warn strong{display:block}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:520px;table-layout:fixed}
 th,td{border:1px solid var(--line);height:42px;padding:2px;font-size:.75rem;text-align:center;vertical-align:middle}
@@ -85,6 +91,7 @@ th:first-child,td:first-child{width:38px;color:var(--muted)}
 .num{font-weight:600;min-width:1.8em;color:var(--sea)}
 .rules{margin:0;padding-left:1.2em;font-size:.88rem}
 .rules li{margin-bottom:4px}
+.cmpt{overflow-x:auto}.cmpt table{width:100%}.cmpt th,.cmpt td{height:auto;padding:6px;font-size:.78rem}.cmpt th:first-child,.cmpt td:first-child{width:auto;color:var(--ink);text-align:left;white-space:nowrap}
 
 .ocard{border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0 4px;background:var(--surface);display:grid;gap:8px}
 .otp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -104,8 +111,8 @@ th:first-child,td:first-child{width:38px;color:var(--muted)}
 </head>
 <body>
 <header>
-<h1>西子灣選課平台</h1>
-<p>學生端輔助點數與志願序，校方端處理選課行政流程。依中山大學選課規則設計，示意資料。</p>
+<h1><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#0B2B3D"/><circle cx="30" cy="60" r="9" fill="#EAF3F5"/><path d="M39 60H52C66 60 64 36 80 36H88" fill="none" stroke="#F2B632" stroke-width="8" stroke-linecap="round"/><path d="M52 60C66 60 64 84 80 84H88" fill="none" stroke="#B9D3DB" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 13" stroke-dashoffset="-10"/><circle cx="97" cy="36" r="11" fill="#F2B632"/><path d="M91.5 36.5l4 4 7-8" fill="none" stroke="#0B2B3D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="97" cy="84" r="9" fill="none" stroke="#B9D3DB" stroke-width="4"/></svg><span class="nm">如果<span class="hl">課</span>以</span><span class="sub1">選課系統</span></h1>
+<p>如果可以這樣選，會怎樣？學生端輔助點數與志願序，校方端處理選課行政流程。依中山大學選課規則設計，示意資料。</p>
 </header>
 <div class="tabs" role="tablist" id="tabs"></div>
 <main id="app"></main>
@@ -114,42 +121,315 @@ var G=['國家語言','英語文','跨院選修','博雅','服務學習','運動
 var T=['必修','專業選修','通識'];
 var DAYS=['一','二','三','四','五'],MIN=15,MAX=25;
 var C=[
-{id:'CSE210',n:'資料結構',cr:3,t:0,d:2,p:[1,3],te:'林老師',cap:50,base:49,pre:'CSE101'},
-{id:'CSE220',n:'離散數學',cr:3,t:0,d:4,p:[2,4],te:'陳老師',cap:50,base:46},
-{id:'MATH12',n:'微積分（二）',cr:3,t:0,d:3,p:[2,4],te:'王老師',cap:70,base:58,pre:'MATH11'},
-{id:'PHY110',n:'普通物理',cr:3,t:0,d:4,p:[5,7],te:'張老師',cap:60,base:41},
-{id:'CSE330',n:'演算法',cr:3,t:1,d:5,p:[2,4],te:'黃老師',cap:45,base:44,pre:'CSE210'},
-{id:'CSE345',n:'資料庫系統',cr:3,t:1,d:1,p:[3,5],te:'李老師',cap:45,base:47,pre:'CSE210'},
-{id:'CSE360',n:'人機互動',cr:3,t:1,d:2,p:[2,4],te:'吳老師',cap:40,base:14,pre:'CSE101'},
-{id:'CSE372',n:'機器學習導論',cr:3,t:1,d:3,p:[6,8],te:'周老師',cap:40,base:63,pre:'CSE210'},
-{id:'GL101',n:'進階英文閱讀',cr:2,t:2,g:1,d:1,p:[3,4],te:'劉老師',cap:30,base:44},
-{id:'GL102',n:'英語聽講',cr:2,t:2,g:1,d:5,p:[6,7],te:'林老師',cap:30,base:22},
-{id:'GN101',n:'中文思辨與表達',cr:2,t:2,g:0,d:1,p:[5,6],te:'周老師',cap:60,base:41},
-{id:'GN102',n:'台灣閩南語',cr:2,t:2,g:0,d:3,p:[5,6],te:'蘇老師',cap:30,base:22},
-{id:'GX101',n:'海洋與人類文明',cr:2,t:2,g:2,d:1,p:[7,8],te:'鄭老師',cap:80,base:77},
-{id:'GX102',n:'永續發展與社會',cr:2,t:2,g:2,d:3,p:[3,4],te:'曾老師',cap:80,base:70},
-{id:'GX103',n:'當代藝術賞析',cr:2,t:2,g:2,d:5,p:[2,3],te:'蔡老師',cap:80,base:9},
-{id:'GB101',n:'哲學與生活',cr:2,t:2,g:3,d:1,p:[1,2],te:'許老師',cap:80,base:31},
-{id:'GB102',n:'台灣歷史與文化',cr:2,t:2,g:3,d:5,p:[8,9],te:'賴老師',cap:80,base:66},
-{id:'GS101',n:'社區服務學習',cr:2,t:2,g:4,d:3,p:[8,9],te:'葉老師',cap:60,base:25},
-{id:'GS102',n:'校園志工服務',cr:2,t:2,g:4,d:2,p:[8,9],te:'何老師',cap:60,base:12},
-{id:'GH101',n:'游泳',cr:1,t:2,g:5,d:4,p:[8,9],te:'羅老師',cap:30,base:38},
-{id:'GH102',n:'瑜珈',cr:1,t:2,g:5,d:2,p:[6,7],te:'簡老師',cap:30,base:24},
-{id:'GH103',n:'羽球',cr:1,t:2,g:5,d:5,p:[3,4],te:'江老師',cap:30,base:29}];
-var NAME={CSE101:'計算機概論',MATH11:'微積分（一）'};C.forEach(function(c){NAME[c.id]=c.n});
-var taken=['CSE101','MATH11'];
+{id:'BM201',n:'統計學（一）',cr:3,t:0,d:3,p:[2,4],te:'林晉禾',cap:50,base:45,cls:'甲班',note:'限企管系（含雙主修、輔系）；併班上課'},
+{id:'BM203',n:'行銷管理',cr:3,t:0,d:3,p:[5,7],te:'黃明新',cap:55,base:53,cls:'甲班',note:'限企管系（含雙主修、輔系）；併班上課'},
+{id:'BM204',n:'組織行為',cr:3,t:0,d:2,p:[2,4],te:'施欣宜',cap:60,base:52,cls:'甲班',note:'限企管系（含雙主修、輔系）'},
+{id:'BM315',n:'成本會計學',cr:3,t:1,d:4,p:[2,4],te:'王萬成',cap:50,base:22,cls:'不分班',note:'金融工程學程、會計學程'},
+{id:'BM316',n:'行銷研究',cr:3,t:1,d:5,p:[6,8],te:'林政佑',cap:50,base:58,cls:'不分班',note:'英語授課；行銷管理學程'},
+{id:'BM341',n:'整合行銷溝通',cr:3,t:1,d:4,p:[2,4],te:'張純端',cap:50,base:79,cls:'不分班',note:'英語授課；行銷管理學程等'},
+{id:'BM345',n:'商用英文（一）',cr:3,t:1,d:5,p:[2,4],te:'陳信智',cap:50,base:55,cls:'不分班',note:''},
+{id:'BM346',n:'中級會計學（一）',cr:3,t:1,d:3,p:[5,7],te:'王萬成',cap:50,base:24,cls:'不分班',note:'金融工程學程、會計學程'},
+{id:'BM369',n:'新時代的科技法律陷阱',cr:3,t:1,d:4,p:[5,7],te:'盧憶',cap:50,base:44,cls:'不分班',note:''},
+{id:'BM412',n:'勞工法與勞工問題',cr:3,t:1,d:5,p:[6,8],te:'洪能超',cap:50,base:33,cls:'乙班',note:'人力資源管理學程'},
+{id:'BM416',n:'審計學',cr:3,t:1,d:1,p:[2,4],te:'羅勝議',cap:50,base:30,cls:'不分班',note:'會計學程'},
+{id:'GENL0001',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[2,4],te:'黃羽瑢',cap:45,base:50,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001B',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[2,4],te:'鍾志偉',cap:45,base:52,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001C',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[2,4],te:'莫加南',cap:45,base:53,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001D',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[2,4],te:'涂書瑋',cap:45,base:25,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001E',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[5,7],te:'何重誼',cap:45,base:40,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001F',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[5,7],te:'謝薇娜',cap:45,base:18,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001G',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[5,7],te:'陳秋宏',cap:45,base:16,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001I',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[5,7],te:'林孜暉',cap:45,base:39,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001J',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[2,4],te:'陳明聖',cap:45,base:41,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001K',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[5,7],te:'陳明聖',cap:45,base:18,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001L',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:5,p:[2,4],te:'陳明聖',cap:45,base:43,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001M',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:5,p:[5,7],te:'陳明聖',cap:45,base:51,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0001N',n:'中文思辨與表達（一）',cr:3,t:2,g:0,col:'中文思辨',d:2,p:[5,7],te:'黃資婷',cap:45,base:29,cls:'不分班',note:'本課程「加退選期間」額滿不予加簽；中文創意跨域應用整合學程'},
+{id:'GENL0003',n:'臺灣客語文化創意說讀寫作課程',cr:3,t:2,g:0,col:'本土語言',d:3,p:[2,4],te:'邱坤玉',cap:50,base:20,cls:'不分班',note:''},
+{id:'GENL0004',n:'基礎布農族語（一）',cr:3,t:2,g:0,col:'本土語言',d:1,p:[5,7],te:'林美芳',cap:50,base:32,cls:'不分班',note:''},
+{id:'GENL0005',n:'基礎阿美族語與文化',cr:3,t:2,g:0,col:'本土語言',d:2,p:[2,4],te:'陳金結',cap:50,base:13,cls:'不分班',note:''},
+{id:'GENL0006',n:'排灣族語、文化與藝術（一）',cr:3,t:2,g:0,col:'本土語言',d:5,p:[5,7],te:'方化雨',cap:50,base:49,cls:'不分班',note:''},
+{id:'GEEN004',n:'英文初級',cr:0,t:2,g:1,col:'初級',d:2,p:[2,4],te:'陳瑞華',cap:35,base:38,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN004A',n:'英文初級',cr:0,t:2,g:1,col:'初級',d:5,p:[5,7],te:'曾彩楣',cap:35,base:34,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN116',n:'英文中級',cr:3,t:2,g:1,col:'中級',d:2,p:[2,4],te:'曾彩楣',cap:35,base:44,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN116A',n:'英文中級',cr:3,t:2,g:1,col:'中級',d:5,p:[2,4],te:'曾彩楣',cap:35,base:30,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN116B',n:'英文中級',cr:3,t:2,g:1,col:'中級',d:2,p:[2,4],te:'曾千紋',cap:35,base:40,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN116C',n:'英文中級',cr:3,t:2,g:1,col:'中級',d:2,p:[5,7],te:'曾千紋',cap:35,base:14,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN116D',n:'英文中級',cr:3,t:2,g:1,col:'中級',d:5,p:[2,4],te:'曾千紋',cap:35,base:23,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN116E',n:'英文中級',cr:3,t:2,g:1,col:'中級',d:5,p:[2,4],te:'莊家雄',cap:35,base:25,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN117',n:'英文中高級',cr:3,t:2,g:1,col:'中高級',d:5,p:[2,4],te:'溫惠珍',cap:35,base:20,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN117A',n:'英文中高級',cr:3,t:2,g:1,col:'中高級',d:5,p:[5,7],te:'溫惠珍',cap:35,base:16,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN117B',n:'英文中高級',cr:3,t:2,g:1,col:'中高級',d:2,p:[2,4],te:'陳美淑',cap:35,base:21,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN117C',n:'英文中高級',cr:3,t:2,g:1,col:'中高級',d:2,p:[5,7],te:'陳美淑',cap:35,base:28,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN117D',n:'英文中高級',cr:3,t:2,g:1,col:'中高級',d:2,p:[2,4],te:'莊家雄',cap:35,base:19,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEEN117E',n:'英文中高級',cr:3,t:2,g:1,col:'中高級',d:2,p:[5,7],te:'莊家雄',cap:35,base:13,cls:'不分班',note:'若未依「國立中山大學學士班學生英文能力培育辦法」選課，修習及格學分不計；英語授課'},
+{id:'GEAIE702',n:'英語簡報與口語表達（中高級）',cr:3,t:2,g:2,col:'EAP',d:3,p:[2,4],te:'陳美淑',cap:50,base:37,cls:'不分班',note:'限非外文系；建議英文程度「中高級」以上程度學生修習選課；英語授課'},
+{id:'GEAIE705',n:'科技英文閱讀（中高級）',cr:3,t:2,g:2,col:'EAP',d:3,p:[5,7],te:'陳美淑',cap:50,base:15,cls:'不分班',note:'限非外文系；建議英文程度「中高級」以上程度學生修習選課；英語授課'},
+{id:'GEAIE706',n:'極限閱讀：挑戰想像力與創造力（中高級）',cr:3,t:2,g:2,col:'EAP',d:5,p:[2,4],te:'陳瑞華',cap:50,base:44,cls:'不分班',note:'限非外文系；建議英文程度「中高級」以上程度學生修習選課；英語授課'},
+{id:'GEAIE802',n:'演說與辯論（高級）',cr:3,t:2,g:2,col:'EAP',d:2,p:[2,4],te:'林毓凱',cap:35,base:40,cls:'不分班',note:'限非外文系；建議英文程度「高級」以上程度學生修習選課；英語授課'},
+{id:'GEAP207',n:'英文寫作：資料視覺化與描述（中高級）',cr:3,t:2,g:2,col:'EAP',d:4,p:[2,4],te:'陳瑞華',cap:35,base:19,cls:'不分班',note:'限非外文系；建議英文程度「中高級」以上程度學生修習選課；英語授課'},
+{id:'GEAIE610',n:'賞析音樂學英語（中級）',cr:3,t:2,g:2,col:'ESP',d:1,p:[2,4],te:'王品惠',cap:50,base:17,cls:'不分班',note:'限非外文系；建議英文程度「中級」以上程度學生修習選課；英語授課'},
+{id:'GEAIE700',n:'從英語課程學習多元文化（中高級）',cr:3,t:2,g:2,col:'ESP',d:1,p:[5,7],te:'紀博善',cap:50,base:59,cls:'不分班',note:'限非外文系；建議英文程度「中高級」以上程度學生修習選課；英語授課'},
+{id:'GEAIE804',n:'文化藝術賞析與英語溝通（高級）',cr:3,t:2,g:2,col:'ESP',d:1,p:[5,7],te:'范澤凱',cap:50,base:52,cls:'不分班',note:'限非外文系；建議英文程度「高級」以上程度學生修習選課；英語授課'},
+{id:'GESP205',n:'商業英語溝通（中高級）',cr:3,t:2,g:2,col:'ESP',d:5,p:[5,7],te:'劉季貞',cap:50,base:38,cls:'不分班',note:'限非外文系；建議英文程度「中高級」以上程度學生修習選課；英語授課'},
+{id:'GESP207',n:'實用醫療英語（中高級）',cr:3,t:2,g:2,col:'ESP',d:2,p:[2,4],te:'傅安德',cap:50,base:21,cls:'不分班',note:'限非外文系；建議英文程度「中高級」以上程度學生修習選課；英語授課'},
+{id:'GESP211',n:'工程英文（中高級）',cr:3,t:2,g:2,col:'ESP',d:3,p:[2,4],te:'莊家雄',cap:50,base:50,cls:'不分班',note:'限非外文系；建議英文程度「中高級」以上程度學生修習選課；英語授課'},
+{id:'GESP401',n:'進階英文聽講（高級）',cr:3,t:2,g:2,col:'ESP',d:2,p:[2,4],te:'曾銘裕',cap:50,base:27,cls:'不分班',note:'限非外文系；建議英文程度「高級」以上程度學生修習選課；英語授課'},
+{id:'GESP406',n:'海外工作與學習之英語與文化（高級）',cr:3,t:2,g:2,col:'ESP',d:5,p:[2,4],te:'施智閔',cap:50,base:32,cls:'不分班',note:'限非外文系；建議英文程度「高級」以上程度學生修習選課；英語授課'},
+{id:'GESP408',n:'國際商務領導英語（高級）',cr:3,t:2,g:2,col:'ESP',d:2,p:[5,7],te:'傅安德',cap:50,base:25,cls:'不分班',note:'限非外文系；建議英文程度「高級」以上程度學生修習選課；英語授課'},
+{id:'GESP409',n:'醫學學術英文表達（高級）',cr:3,t:2,g:2,col:'ESP',d:1,p:[2,4],te:'傅安德',cap:50,base:34,cls:'不分班',note:'限非外文系；建議英文程度「高級」以上程度學生修習選課；英語授課'},
+{id:'GESP410',n:'英文短篇小說（高級）',cr:3,t:2,g:2,col:'ESP',d:2,p:[5,7],te:'黃心雅',cap:50,base:49,cls:'不分班',note:'限非外文系；建議英文程度「高級」以上程度學生修習選課；英語授課'},
+{id:'GESP412',n:'精神分析：文化與日常生活（高級）',cr:3,t:2,g:2,col:'ESP',d:2,p:[2,4],te:'陳福仁',cap:50,base:39,cls:'不分班',note:'限非外文系；建議英文程度「高級」以上程度學生修習選課；英語授課'},
+{id:'GEPE102',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:1,p:[1,2],te:'羅凱暘',cap:55,base:27,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102A',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:1,p:[3,4],te:'羅凱暘',cap:55,base:22,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102B',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:1,p:[6,7],te:'羅凱暘',cap:55,base:60,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102C',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:1,p:[8,9],te:'許秀桃',cap:55,base:46,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102D',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:2,p:[3,4],te:'李佳倫',cap:55,base:43,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102E',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:2,p:[6,7],te:'李佳倫',cap:55,base:43,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102F',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:2,p:[6,7],te:'林國欽',cap:55,base:57,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102G',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:2,p:[6,7],te:'蔡鋒樟',cap:55,base:15,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102H',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:2,p:[8,9],te:'李佳倫',cap:55,base:66,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102I',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:2,p:[8,9],te:'蔡鋒樟',cap:55,base:64,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102J',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:3,p:[1,2],te:'蔡宗晏',cap:55,base:61,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102K',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:3,p:[3,4],te:'蔡宗晏',cap:55,base:65,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102L',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:3,p:[6,7],te:'許秀桃',cap:55,base:35,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102M',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:3,p:[6,7],te:'羅郁平',cap:55,base:39,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102N',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:4,p:[1,2],te:'蔡鋒樟',cap:55,base:49,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102O',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:4,p:[6,7],te:'許秀桃',cap:55,base:56,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102P',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:4,p:[6,7],te:'林國欽',cap:55,base:48,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102Q',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:4,p:[8,9],te:'林國欽',cap:55,base:41,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102R',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:5,p:[6,7],te:'蔡宗晏',cap:55,base:40,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102S',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:4,p:[8,9],te:'洪維辰',cap:55,base:39,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102T',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:5,p:[1,2],te:'洪維辰',cap:55,base:65,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE102U',n:'運動與健康：體適能',cr:1,t:2,g:5,col:'體適能（大一）',d:5,p:[3,4],te:'洪維辰',cap:55,base:61,cls:'不分班',note:'年級：大一；第一堂課請於體育館門口集合'},
+{id:'GEPE203',n:'運動與健康：初級潛水',cr:1,t:2,g:5,col:'水上',d:4,p:[3,4],te:'林宗正',cap:25,base:11,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE203A',n:'運動與健康：初級潛水',cr:1,t:2,g:5,col:'水上',d:5,p:[3,4],te:'林宗正',cap:25,base:26,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE203B',n:'運動與健康：初級潛水',cr:1,t:2,g:5,col:'水上',d:5,p:[6,7],te:'林宗正',cap:25,base:16,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE215',n:'運動與健康：初級帆船',cr:1,t:2,g:5,col:'水上',d:1,p:[1,2],te:'楊智翔',cap:25,base:17,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE215A',n:'運動與健康：初級帆船',cr:1,t:2,g:5,col:'水上',d:1,p:[3,4],te:'楊智翔',cap:25,base:13,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE215B',n:'運動與健康：初級帆船',cr:1,t:2,g:5,col:'水上',d:2,p:[1,2],te:'蔡鋒樟',cap:25,base:16,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE215C',n:'運動與健康：初級帆船',cr:1,t:2,g:5,col:'水上',d:2,p:[1,2],te:'吳緒昌',cap:25,base:23,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE215D',n:'運動與健康：初級帆船',cr:1,t:2,g:5,col:'水上',d:2,p:[3,4],te:'蔡鋒樟',cap:25,base:27,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE215E',n:'運動與健康：初級帆船',cr:1,t:2,g:5,col:'水上',d:2,p:[3,4],te:'吳緒昌',cap:25,base:17,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE215F',n:'運動與健康：初級帆船',cr:1,t:2,g:5,col:'水上',d:3,p:[1,2],te:'蔡鋒樟',cap:25,base:20,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE215G',n:'運動與健康：初級帆船',cr:1,t:2,g:5,col:'水上',d:3,p:[1,2],te:'蔡睿洋',cap:25,base:17,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE215H',n:'運動與健康：初級帆船',cr:1,t:2,g:5,col:'水上',d:3,p:[3,4],te:'蔡睿洋',cap:25,base:27,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE215I',n:'運動與健康：初級帆船',cr:1,t:2,g:5,col:'水上',d:3,p:[3,4],te:'潘泰安',cap:25,base:6,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE217',n:'運動與健康：初級水域休閒活動',cr:1,t:2,g:5,col:'水上',d:1,p:[5,6],te:'楊智翔',cap:25,base:25,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE230',n:'運動與健康：初級衝浪',cr:1,t:2,g:5,col:'水上',d:4,p:[1,2],te:'蔡睿洋',cap:25,base:33,cls:'不分班',note:'限大二以上選修；須海泳200公尺不落地完成方得修習'},
+{id:'GEPE205',n:'運動與健康：初級羽球',cr:1,t:2,g:5,col:'球類',d:1,p:[6,7],te:'林國欽',cap:50,base:54,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE205A',n:'運動與健康：初級羽球',cr:1,t:2,g:5,col:'球類',d:1,p:[8,9],te:'林國欽',cap:50,base:50,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE208',n:'運動與健康：初級桌球',cr:1,t:2,g:5,col:'球類',d:1,p:[8,9],te:'羅凱暘',cap:50,base:47,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE210',n:'運動與健康：初級籃球',cr:1,t:2,g:5,col:'球類',d:3,p:[1,2],te:'羅郁平',cap:50,base:33,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE210A',n:'運動與健康：初級籃球',cr:1,t:2,g:5,col:'球類',d:3,p:[3,4],te:'羅郁平',cap:50,base:35,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE210B',n:'運動與健康：初級籃球',cr:1,t:2,g:5,col:'球類',d:4,p:[1,2],te:'洪維辰',cap:50,base:17,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE210C',n:'運動與健康：初級籃球',cr:1,t:2,g:5,col:'球類',d:4,p:[3,4],te:'洪維辰',cap:50,base:49,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE216',n:'運動與健康：初級排球',cr:1,t:2,g:5,col:'球類',d:5,p:[3,4],te:'蔡宗晏',cap:50,base:20,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE223',n:'運動與健康：初級競技桌球',cr:1,t:2,g:5,col:'球類',d:3,p:[1,2],te:'莊智淵',cap:50,base:58,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE228',n:'運動與健康：初級競技羽球',cr:1,t:2,g:5,col:'球類',d:2,p:[3,4],te:'林國欽',cap:50,base:49,cls:'不分班',note:'限大二以上選修；請有修習過初級羽球或具基本能力者再進行選修'},
+{id:'GEPE211',n:'運動與健康：初級墊上核心',cr:1,t:2,g:5,col:'體能與其他',d:1,p:[5,5],te:'李佳倫',cap:50,base:22,cls:'不分班',note:'限大二以上選修；另含 B 節'},
+{id:'GEPE211A',n:'運動與健康：初級墊上核心',cr:1,t:2,g:5,col:'體能與其他',d:1,p:[3,4],te:'李佳倫',cap:50,base:25,cls:'不分班',note:'限大二以上選修；英語授課'},
+{id:'GEPE211B',n:'運動與健康：初級墊上核心',cr:1,t:2,g:5,col:'體能與其他',d:1,p:[6,7],te:'許秀桃',cap:50,base:68,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE211C',n:'運動與健康：初級墊上核心',cr:1,t:2,g:5,col:'體能與其他',d:3,p:[3,4],te:'許秀桃',cap:50,base:50,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE211D',n:'運動與健康：初級墊上核心',cr:1,t:2,g:5,col:'體能與其他',d:4,p:[8,9],te:'許秀桃',cap:50,base:70,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE221',n:'運動與健康：初級肌肉適能',cr:1,t:2,g:5,col:'體能與其他',d:3,p:[6,7],te:'蔡宗晏',cap:35,base:39,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE221A',n:'運動與健康：初級肌肉適能',cr:1,t:2,g:5,col:'體能與其他',d:4,p:[6,7],te:'蔡宗晏',cap:35,base:34,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE227',n:'運動與健康：初級複合弓',cr:1,t:2,g:5,col:'體能與其他',d:5,p:[6,7],te:'黃義博',cap:20,base:22,cls:'不分班',note:'限大二以上選修'},
+{id:'GEPE231',n:'運動與健康：初級動作教育',cr:1,t:2,g:5,col:'體能與其他',d:2,p:[3,4],te:'羅凱暘',cap:40,base:32,cls:'不分班',note:'限大二以上選修'},
+{id:'GESL351',n:'服務學習：兒童照顧與個人成長',cr:1,t:2,g:4,d:1,p:[3,4],te:'林梅芳、林裕薰',cap:30,base:18,cls:'不分班',note:''},
+{id:'GESL375',n:'服務學習：光電探索',cr:1,t:2,g:4,d:1,p:[6,7],te:'于欽平',cap:32,base:38,cls:'不分班',note:'歡迎非光電領域學生選修'},
+{id:'GESL379',n:'服務學習：築夢計畫',cr:1,t:2,g:4,d:1,p:[8,9],te:'古錦松',cap:30,base:27,cls:'不分班',note:''},
+{id:'GESL385',n:'服務學習：長照政策與高齡化社會',cr:1,t:2,g:4,d:1,p:[3,4],te:'林玉華',cap:30,base:17,cls:'不分班',note:'第一次上課請務必出席'},
+{id:'GESL388',n:'服務學習：人人都是科學家！',cr:1,t:2,g:4,d:5,p:[5,5],te:'劉叔秋',cap:30,base:36,cls:'不分班',note:'另含 B 節；英語授課；環境教育學程'},
+{id:'GESL392',n:'服務學習：新住民學童培力服務',cr:1,t:2,g:4,d:1,p:[6,7],te:'古錦松',cap:30,base:35,cls:'不分班',note:'環境教育學程'},
+{id:'GESL393',n:'服務學習：動物保護、收容與送養服務',cr:1,t:2,g:4,d:5,p:[3,4],te:'彭湞雯',cap:40,base:44,cls:'不分班',note:''},
+{id:'GESL409',n:'服務學習：西灣國際沙龍校園英語志工',cr:1,t:2,g:4,d:2,p:[6,7],te:'陳瑞華',cap:35,base:39,cls:'不分班',note:'建議英文程度多益785分或全民英檢中高級初試或雅思5.5以上；英語授課'},
+{id:'GESL415',n:'服務學習：弱勢孩童的標靶教學',cr:1,t:2,g:4,d:4,p:[8,9],te:'郭瑞坤',cap:45,base:35,cls:'不分班',note:'第一週務必參與了解課程規劃；職前講習訓練修課同學一律要求參加'},
+{id:'GESL421',n:'服務學習：日本地方創生實務',cr:1,t:2,g:4,d:5,p:[5,5],te:'吳亦昕',cap:30,base:24,cls:'不分班',note:'另含 B 節；須經甄選；預計09/16–09/29出隊（自費前往日本服務）'},
+{id:'GESL425',n:'服務學習：推動高中民防實作教育',cr:1,t:2,g:4,d:3,p:[6,7],te:'佘健源',cap:40,base:17,cls:'不分班',note:'全民國防微學程'},
+{id:'GESL428',n:'服務學習：城市道路標線底圖繪製',cr:1,t:2,g:4,d:4,p:[3,4],te:'夏皓清',cap:40,base:15,cls:'不分班',note:''},
+{id:'GESL429',n:'服務學習：獼猴共存術─人與動物間的共存課',cr:1,t:2,g:4,d:3,p:[3,4],te:'林美吟',cap:40,base:42,cls:'不分班',note:''},
+{id:'GEAI1017',n:'程式設計概論',cr:3,t:2,g:2,col:'通',d:4,p:[2,4],te:'許智超',cap:50,base:45,cls:'不分班',note:'限非應數、電機、機電、資工、材光、光電、資管、海工系學生修習'},
+{id:'GEAI1027',n:'設計思考',cr:3,t:2,g:2,col:'通',d:4,p:[5,7],te:'宋世祥',cap:25,base:22,cls:'不分班',note:''},
+{id:'GEAI1046',n:'創意街區發展與設計思考',cr:3,t:2,g:2,col:'通',d:2,p:[5,7],te:'宋世祥',cap:25,base:18,cls:'不分班',note:''},
+{id:'GEAI1047',n:'創意設計方法',cr:3,t:2,g:2,col:'通',d:3,p:[5,7],te:'張淑美',cap:30,base:36,cls:'不分班',note:''},
+{id:'GEAI1048',n:'文化人類學',cr:3,t:2,g:2,col:'通',d:3,p:[2,4],te:'宋世祥',cap:25,base:24,cls:'不分班',note:''},
+{id:'GEAI1069',n:'基礎程式應用',cr:3,t:2,g:2,col:'通',d:4,p:[5,7],te:'鄭南玉',cap:10,base:7,cls:'不分班',note:''},
+{id:'GEAI1072',n:'基礎越南語（I）',cr:2,t:2,g:2,col:'通',d:3,p:[3,4],te:'阮氏貞',cap:50,base:40,cls:'不分班',note:''},
+{id:'GEAI1079',n:'智慧型運輸系統',cr:3,t:2,g:2,col:'通',d:3,p:[5,7],te:'夏皓清',cap:30,base:36,cls:'不分班',note:''},
+{id:'GEAI1083',n:'閱讀中華寶島',cr:3,t:2,g:2,col:'通',d:2,p:[2,4],te:'歐瑞安',cap:50,base:34,cls:'不分班',note:'英語授課'},
+{id:'GEAI1311',n:'計算機概論',cr:3,t:2,g:2,col:'工',d:5,p:[5,7],te:'陳伯煒',cap:10,base:12,cls:'不分班',note:'限非資管系學生修習'},
+{id:'GEAI1311B',n:'計算機概論',cr:3,t:2,g:2,col:'工',d:3,p:[2,4],te:'翁愷貽',cap:10,base:2,cls:'不分班',note:'限非資管系學生修習；英語授課'},
+{id:'GEAI1312',n:'電子學（一）',cr:3,t:2,g:2,col:'工',d:2,p:[2,4],te:'馬誠佑',cap:10,base:3,cls:'不分班',note:''},
+{id:'GEAI1312B',n:'電子學（一）',cr:3,t:2,g:2,col:'工',d:5,p:[2,4],te:'陳昶孝',cap:10,base:3,cls:'不分班',note:'英語授課'},
+{id:'GEAI1315',n:'訊號與系統',cr:3,t:2,g:2,col:'工',d:4,p:[5,7],te:'曾凡碩',cap:10,base:4,cls:'不分班',note:''},
+{id:'GEAI1315B',n:'訊號與系統',cr:3,t:2,g:2,col:'工',d:2,p:[5,7],te:'曾乙立',cap:10,base:2,cls:'不分班',note:'英語授課'},
+{id:'GEAI1322B',n:'電路學（二）',cr:3,t:2,g:2,col:'工',d:4,p:[2,4],te:'余祥華',cap:10,base:6,cls:'不分班',note:'英語授課'},
+{id:'GEAI1323',n:'計算機程式',cr:3,t:2,g:2,col:'工',d:3,p:[2,4],te:'魏家博',cap:10,base:12,cls:'不分班',note:''},
+{id:'GEAI1323B',n:'計算機程式',cr:3,t:2,g:2,col:'工',d:4,p:[2,4],te:'魏家博',cap:10,base:4,cls:'不分班',note:'英語授課'},
+{id:'GEAI1324',n:'資料結構',cr:3,t:2,g:2,col:'工',d:3,p:[5,7],te:'周孜燦',cap:10,base:9,cls:'不分班',note:'限非資管系學生修習'},
+{id:'GEAI1326',n:'電磁學（一）',cr:3,t:2,g:2,col:'工',d:2,p:[5,7],te:'李杰穎',cap:10,base:4,cls:'不分班',note:''},
+{id:'GEAI1326B',n:'電磁學（一）',cr:3,t:2,g:2,col:'工',d:2,p:[2,4],te:'沈昭元',cap:10,base:11,cls:'不分班',note:'英語授課'},
+{id:'GEAI1328',n:'數位系統設計',cr:3,t:2,g:2,col:'工',d:4,p:[5,7],te:'李宗哲',cap:10,base:12,cls:'不分班',note:''},
+{id:'GEAI1328B',n:'數位系統設計',cr:3,t:2,g:2,col:'工',d:1,p:[2,4],te:'王朝欽',cap:10,base:7,cls:'不分班',note:'英語授課'},
+{id:'GEAI1359',n:'人工智慧導論',cr:3,t:2,g:2,col:'工',d:2,p:[6,8],te:'蔡崇煒',cap:10,base:14,cls:'不分班',note:''},
+{id:'GEAI1370',n:'工程電腦程式',cr:3,t:2,g:2,col:'工',d:4,p:[2,4],te:'朱訓鵬',cap:5,base:4,cls:'不分班',note:''},
+{id:'GEAI1370A',n:'工程電腦程式',cr:3,t:2,g:2,col:'工',d:1,p:[2,4],te:'朱訓鵬',cap:5,base:2,cls:'不分班',note:''},
+{id:'GEAI1371',n:'由創新申請專利',cr:3,t:2,g:2,col:'工',d:2,p:[8,9],x:[4,8,8],te:'何應勤',cap:5,base:2,cls:'不分班',note:'英語授課'},
+{id:'GEAI1203',n:'普通物理實驗（一）',cr:1,t:2,g:2,col:'理',d:3,p:[2,4],te:'陳易馨',cap:10,base:4,cls:'不分班',note:''},
+{id:'GEAI1203A',n:'普通物理實驗（一）',cr:1,t:2,g:2,col:'理',d:1,p:[5,7],te:'吳紘丞',cap:10,base:10,cls:'不分班',note:''},
+{id:'GEAI1203B',n:'普通物理實驗（一）',cr:1,t:2,g:2,col:'理',d:3,p:[5,7],te:'洪昇廷',cap:10,base:7,cls:'不分班',note:'英語授課'},
+{id:'GEAI1213',n:'生物化學（一）',cr:3,t:2,g:2,col:'理',d:2,p:[2,4],te:'陳俊霖',cap:10,base:8,cls:'不分班',note:''},
+{id:'GEAI1214',n:'微生物學',cr:3,t:2,g:2,col:'理',d:3,p:[2,4],te:'李哲欣',cap:10,base:10,cls:'不分班',note:''},
+{id:'GEAI1215',n:'線性代數（一）',cr:3,t:2,g:2,col:'理',d:4,p:[3,4],x:[5,5,5],te:'陳延安',cap:25,base:15,cls:'不分班',note:''},
+{id:'GEAI1215A',n:'線性代數（一）',cr:3,t:2,g:2,col:'理',d:5,p:[3,4],te:'王以晟',cap:25,base:13,cls:'不分班',note:'另含 B 節；英語授課'},
+{id:'GEAI1216',n:'數學導論（一）',cr:3,t:2,g:2,col:'理',d:1,p:[2,2],x:[5,6,7],te:'陳志偉',cap:65,base:22,cls:'不分班',note:'英語授課'},
+{id:'GEAI1250',n:'無機化學（二）',cr:3,t:2,g:2,col:'理',d:1,p:[4,4],x:[3,3,4],te:'邱政超',cap:10,base:5,cls:'不分班',note:''},
+{id:'GEAI1851',n:'基礎程式設計應用',cr:3,t:2,g:2,col:'文',d:3,p:[2,4],te:'溫嘉榮',cap:20,base:6,cls:'不分班',note:'限非應數、電機、機電、資工、材光、光電、資管、海工系學生修習'},
+{id:'GEAI1852',n:'電影創作與程式邏輯思維',cr:3,t:2,g:2,col:'文',d:3,p:[5,7],te:'陳俊宏',cap:20,base:5,cls:'不分班',note:'限非應數、電機、機電、資工、材光、光電、資管、海工系學生修習'},
+{id:'GEAI1855',n:'劇本導讀',cr:2,t:2,g:2,col:'文',d:4,p:[6,7],te:'唐尹貞',cap:5,base:4,cls:'不分班',note:''},
+{id:'GEAI1867',n:'肢體開發（一）',cr:2,t:2,g:2,col:'文',d:5,p:[3,4],te:'楊馨媛',cap:5,base:3,cls:'不分班',note:''},
+{id:'GEAI1872',n:'青聽文學',cr:3,t:2,g:2,col:'文',d:4,p:[6,8],te:'涂書瑋、黃資婷',cap:10,base:2,cls:'不分班',note:''},
+{id:'GEAI1875',n:'音樂劇演唱技巧',cr:2,t:2,g:2,col:'文',d:2,p:[3,4],te:'林宜誠',cap:5,base:4,cls:'不分班',note:''},
+{id:'GEAI2100',n:'日文（一）',cr:3,t:2,g:2,col:'文',d:3,p:[2,4],te:'森國松江',cap:10,base:14,cls:'不分班',note:''},
+{id:'GEAI2102',n:'西班牙文（一）',cr:3,t:2,g:2,col:'文',d:3,p:[2,4],te:'李優俐',cap:30,base:11,cls:'不分班',note:''},
+{id:'GEAI2104',n:'法文（一）',cr:3,t:2,g:2,col:'文',d:4,p:[2,4],te:'王柔惠',cap:20,base:21,cls:'不分班',note:''},
+{id:'GEAI2112',n:'德文（一）',cr:3,t:2,g:2,col:'文',d:3,p:[2,4],te:'陳麗雅',cap:26,base:9,cls:'不分班',note:''},
+{id:'GEAI2113',n:'中國園林文學',cr:3,t:2,g:2,col:'文',d:4,p:[5,7],te:'林孜暉',cap:3,base:3,cls:'不分班',note:''},
+{id:'GEAI2114',n:'神話學導論（一）',cr:3,t:2,g:2,col:'文',d:1,p:[2,4],te:'謝薇娜',cap:20,base:21,cls:'不分班',note:''},
+{id:'GEAI2115',n:'華文文學與性別文化（一）',cr:3,t:2,g:2,col:'文',d:5,p:[2,4],te:'黃資婷',cap:10,base:7,cls:'不分班',note:''},
+{id:'GEAI2118',n:'人物服裝畫',cr:2,t:2,g:2,col:'文',d:2,p:[3,4],te:'吳怡瑱',cap:20,base:16,cls:'不分班',note:''},
+{id:'GEAI1771',n:'跨文化人文思潮與美學導論',cr:3,t:2,g:2,col:'文',d:4,p:[2,4],te:'何重誼',cap:30,base:30,cls:'不分班',note:'英語授課'},
+{id:'GEAI1772',n:'臺灣閩南語文的音字書寫與閱讀',cr:3,t:2,g:2,col:'文',d:2,p:[2,4],te:'杜佳倫',cap:20,base:20,cls:'不分班',note:''},
+{id:'GEAI1776',n:'語言評量概論',cr:3,t:2,g:2,col:'文',d:3,p:[5,7],te:'施智閔',cap:65,base:33,cls:'不分班',note:'英語授課'},
+{id:'GEAI1806',n:'表達性藝術治療個案討論',cr:3,t:2,g:2,col:'文',d:5,p:[2,4],te:'顏竹君',cap:15,base:15,cls:'不分班',note:''},
+{id:'GEAI1826',n:'藝術概論',cr:2,t:2,g:2,col:'文',d:1,p:[3,4],te:'王以亮',cap:20,base:16,cls:'不分班',note:''},
+{id:'GEAI1833',n:'古典小說選（一）',cr:3,t:2,g:2,col:'文',d:2,p:[2,4],te:'羅景文',cap:15,base:18,cls:'不分班',note:''},
+{id:'GEAI1126',n:'西洋哲學史',cr:3,t:2,g:2,col:'文',d:3,p:[5,7],te:'許家裕',cap:20,base:26,cls:'不分班',note:''},
+{id:'GEAI1129',n:'性別文化民俗誌',cr:3,t:2,g:2,col:'文',d:1,p:[5,7],te:'楊濟襄',cap:25,base:25,cls:'不分班',note:''},
+{id:'GEAI1132',n:'歐洲文學：1350–1800',cr:3,t:2,g:2,col:'文',d:5,p:[2,4],te:'沈尚玉',cap:5,base:4,cls:'不分班',note:'建議修畢通識英語文「英文中高級」課程，或具備相當於CEFR B2以上英文程度；英語授課'},
+{id:'GEAI1134',n:'音樂治療',cr:2,t:2,g:2,col:'文',d:3,p:[3,4],te:'鄭夙雯',cap:15,base:16,cls:'不分班',note:''},
+{id:'GEAI1149',n:'論語',cr:3,t:2,g:2,col:'文',d:2,p:[2,4],te:'吳孟謙',cap:15,base:5,cls:'不分班',note:''},
+{id:'GEAI1150',n:'詩選及習作（一）',cr:3,t:2,g:2,col:'文',d:3,p:[5,7],te:'陳秋宏',cap:5,base:4,cls:'不分班',note:''},
+{id:'GEAI1181',n:'精神分析批評',cr:3,t:2,g:2,col:'文',d:4,p:[2,4],te:'陳福仁',cap:10,base:10,cls:'不分班',note:'研討類；英語授課'},
+{id:'GEAI1706',n:'英國文學：1660以前',cr:3,t:2,g:2,col:'文',d:2,p:[5,7],te:'李祁芳',cap:10,base:5,cls:'不分班',note:'英語授課'},
+{id:'GEAI1727',n:'中國戲劇史（一）',cr:2,t:2,g:2,col:'文',d:3,p:[3,4],te:'唐尹貞',cap:5,base:5,cls:'不分班',note:''},
+{id:'GEAI1735',n:'英語語言學概論（一）',cr:3,t:2,g:2,col:'文',d:1,p:[2,4],te:'歐淑珍',cap:50,base:40,cls:'不分班',note:'英語授課'},
+{id:'GEAI1735A',n:'英語語言學概論（一）',cr:3,t:2,g:2,col:'文',d:1,p:[2,4],te:'黃舒屏',cap:50,base:58,cls:'不分班',note:'英語授課'},
+{id:'GEAI1750',n:'臺灣古典文學概論',cr:3,t:2,g:2,col:'文',d:2,p:[5,7],te:'鍾志偉',cap:20,base:22,cls:'不分班',note:''},
+{id:'GEAI1761',n:'英國文學：1800–1900',cr:3,t:2,g:2,col:'文',d:4,p:[2,4],te:'李佳容',cap:5,base:5,cls:'不分班',note:'英語授課'},
+{id:'GEAI1768',n:'視覺藝術（一）：素描',cr:2,t:2,g:2,col:'文',d:1,p:[5,6],te:'王以亮',cap:20,base:11,cls:'不分班',note:'展演類'},
+{id:'GEAI1577',n:'海岸開發及保育工程',cr:3,t:2,g:2,col:'海',d:1,p:[6,8],te:'曾以帆',cap:7,base:7,cls:'不分班',note:''},
+{id:'GEAI1579',n:'海洋無脊椎動物學（一）',cr:2,t:2,g:2,col:'海',d:5,p:[3,4],te:'塗子萱',cap:20,base:16,cls:'不分班',note:''},
+{id:'GEAI1582',n:'人因工程',cr:3,t:2,g:2,col:'海',d:3,p:[5,7],te:'謝孟璋',cap:40,base:12,cls:'不分班',note:''},
+{id:'GEAI1586',n:'海洋法',cr:3,t:2,g:2,col:'海',d:1,p:[5,7],te:'高世明',cap:20,base:20,cls:'不分班',note:''},
+{id:'GEAI1592',n:'探索海洋國家公園',cr:2,t:2,g:2,col:'海',d:5,p:[5,6],te:'塗子萱、張水鎧',cap:30,base:19,cls:'不分班',note:''},
+{id:'GEAI1596',n:'海洋永續發展科技概論',cr:2,t:2,g:2,col:'海',d:4,p:[3,4],te:'葉博弘、魏瑞昌',cap:30,base:29,cls:'不分班',note:''},
+{id:'GEAI1597',n:'環境教育',cr:2,t:2,g:2,col:'海',d:3,p:[6,7],te:'謝百淇',cap:60,base:30,cls:'不分班',note:''},
+{id:'GEAI1515',n:'基礎環境科學',cr:2,t:2,g:2,col:'海',d:4,p:[3,4],te:'卓宴琳',cap:10,base:3,cls:'不分班',note:'英語授課'},
+{id:'GEAI1521',n:'工程材料',cr:2,t:2,g:2,col:'海',d:1,p:[5,6],te:'詹鵬台',cap:7,base:5,cls:'不分班',note:'英語授課'},
+{id:'GEAI1522',n:'工程數學（一）',cr:3,t:2,g:2,col:'海',d:3,p:[2,4],te:'曾以帆',cap:7,base:8,cls:'不分班',note:'限微積分（一）及微積分（二）50分(D)（含）以上修習；英語授課'},
+{id:'GEAI1524',n:'測量學',cr:3,t:2,g:2,col:'海',d:2,p:[2,4],te:'鍾秉宸',cap:7,base:7,cls:'不分班',note:'英語授課'},
+{id:'GEAI1533A',n:'海洋生物概論',cr:2,t:2,g:2,col:'海',d:4,p:[8,9],te:'熊寶兒',cap:20,base:6,cls:'不分班',note:'英語授課'},
+{id:'GEAI1535',n:'海洋地質概論',cr:2,t:2,g:2,col:'海',d:4,p:[3,4],te:'張瑜峻',cap:20,base:10,cls:'不分班',note:''},
+{id:'GEAI1548',n:'魚類學',cr:2,t:2,g:2,col:'海',d:1,p:[3,4],te:'林秀瑾',cap:20,base:6,cls:'不分班',note:''},
+{id:'GEAI1559',n:'基礎海洋學',cr:3,t:2,g:2,col:'海',d:5,p:[2,4],te:'林玉詩、林裕麓、簡國童、陳冠宇',cap:95,base:60,cls:'不分班',note:''},
+{id:'GEAI1566',n:'海洋生物多樣性導論',cr:2,t:2,g:2,col:'海',d:2,p:[6,7],te:'劉商隱、水晶',cap:20,base:20,cls:'不分班',note:'英語授課'},
+{id:'GEAI1404',n:'企業概論',cr:3,t:2,g:2,col:'管',d:2,p:[5,7],te:'蔡宗霖',cap:30,base:13,cls:'不分班',note:''},
+{id:'GEAI1405',n:'經濟學（一）',cr:3,t:2,g:2,col:'管',d:3,p:[5,7],te:'林晉禾',cap:10,base:6,cls:'不分班',note:'限非政經系學生修習'},
+{id:'GEAI1412',n:'組織行為',cr:3,t:2,g:2,col:'管',d:2,p:[2,4],te:'施欣宜',cap:20,base:9,cls:'不分班',note:''},
+{id:'GEAI1412A',n:'組織行為',cr:3,t:2,g:2,col:'管',d:2,p:[6,8],te:'施欣宜',cap:20,base:6,cls:'不分班',note:''},
+{id:'GEAI1415',n:'會計學（一）',cr:3,t:2,g:2,col:'管',d:4,p:[5,7],te:'王萬成',cap:10,base:6,cls:'不分班',note:''},
+{id:'GEAI1415A',n:'會計學（一）',cr:3,t:2,g:2,col:'管',d:4,p:[2,4],te:'陳妮雲',cap:10,base:11,cls:'不分班',note:''},
+{id:'GEAI1424',n:'統計學（一）',cr:3,t:2,g:2,col:'管',d:3,p:[2,4],te:'林晉禾',cap:10,base:7,cls:'不分班',note:'限非政經系學生修習；英語授課'},
+{id:'GEAI1425',n:'行銷管理',cr:3,t:2,g:2,col:'管',d:3,p:[5,7],te:'黃明新',cap:10,base:12,cls:'不分班',note:''},
+{id:'GEAI1426',n:'會計學實習（一）',cr:1,t:2,g:2,col:'管',d:4,p:[8,9],te:'王萬成',cap:10,base:8,cls:'不分班',note:'實習類'},
+{id:'GEAI1426A',n:'會計學實習（一）',cr:1,t:2,g:2,col:'管',d:4,p:[8,9],te:'陳妮雲',cap:10,base:9,cls:'不分班',note:'實習類'},
+{id:'GEAI1439',n:'統計學實習（一）',cr:1,t:2,g:2,col:'管',d:1,p:[3,4],te:'林晉禾',cap:10,base:12,cls:'不分班',note:'實習類'},
+{id:'GEAI1452',n:'新時代的科技法律陷阱',cr:3,t:2,g:2,col:'管',d:4,p:[5,7],te:'盧憶',cap:10,base:10,cls:'不分班',note:''},
+{id:'GEAI1460',n:'管理資訊系統',cr:3,t:2,g:2,col:'管',d:2,p:[5,7],te:'黃鋒樟',cap:10,base:3,cls:'不分班',note:''},
+{id:'GEAI1465',n:'策略管理',cr:3,t:2,g:2,col:'管',d:1,p:[5,7],te:'蔡宗霖',cap:30,base:20,cls:'不分班',note:'限企管系（含雙主修、輔系）'},
+{id:'GEAI1970',n:'看不見的魔力：生活中的微生物之應用',cr:2,t:2,g:2,col:'醫',d:1,p:[3,4],te:'陳彥樺',cap:25,base:28,cls:'不分班',note:'英語授課'},
+{id:'GEAI1978',n:'身心健康醫學講座',cr:2,t:2,g:2,col:'醫',d:1,p:[5,6],te:'余靈珊、王文宏',cap:75,base:80,cls:'不分班',note:''},
+{id:'GEAI1983',n:'基礎奈米生醫材料與3D列印技術之應用',cr:2,t:2,g:2,col:'醫',d:2,p:[7,8],te:'廖子嫻、陳玟帆',cap:35,base:11,cls:'不分班',note:''},
+{id:'GEAI1985',n:'精準醫療科技進展',cr:3,t:2,g:2,col:'醫',d:3,p:[5,7],te:'李孟娟',cap:40,base:30,cls:'不分班',note:'限醫學院大學部學生修習'},
+{id:'GEAI1986',n:'創新腦科技',cr:3,t:2,g:2,col:'醫',d:2,p:[2,4],te:'林萱文',cap:40,base:34,cls:'不分班',note:''},
+{id:'GEAI1987',n:'臨床醫學概論',cr:2,t:2,g:2,col:'醫',d:5,p:[5,6],te:'唐逸文',cap:45,base:48,cls:'不分班',note:''},
+{id:'GEAI1988',n:'醫療與護理資訊',cr:2,t:2,g:2,col:'醫',d:2,p:[5,6],te:'羅珮綺、葉俊吟',cap:25,base:12,cls:'不分班',note:'限護理系'},
+{id:'GEAI1990',n:'綠色照護：從自己做起',cr:2,t:2,g:2,col:'醫',d:3,p:[6,7],te:'熊乃歡',cap:25,base:8,cls:'不分班',note:''},
+{id:'GEAI1991',n:'空氣污染跨域新作為：我們每天吸進去的，不只是空氣',cr:3,t:2,g:2,col:'醫',d:4,p:[2,4],te:'郭素娥',cap:25,base:16,cls:'不分班',note:''},
+{id:'GEAI1992',n:'人工智慧於醫療科技之運用',cr:2,t:2,g:2,col:'醫',d:1,p:[5,6],te:'劉育真、葉俊吟',cap:30,base:7,cls:'不分班',note:''},
+{id:'GEAI1965',n:'癌症治療',cr:2,t:2,g:2,col:'醫',d:2,p:[5,6],te:'趙敏吾',cap:35,base:20,cls:'不分班',note:'英語授課'},
+{id:'GEAI1968',n:'生活柯南：破解似是而非的迷思',cr:2,t:2,g:2,col:'醫',d:4,p:[3,4],te:'葉俊吟、陳嬿今',cap:30,base:35,cls:'不分班',note:''},
+{id:'GEAI1969',n:'與老共舞',cr:3,t:2,g:2,col:'醫',d:4,p:[5,7],te:'熊乃歡等',cap:30,base:16,cls:'不分班',note:'英語授課'},
+{id:'GEAI1904',n:'基礎藥理學',cr:3,t:2,g:2,col:'醫',d:3,p:[5,7],te:'趙敏吾',cap:40,base:40,cls:'不分班',note:''},
+{id:'GEAI1907',n:'醫學史（一）─西洋醫學史',cr:2,t:2,g:2,col:'醫',d:4,p:[7,8],te:'劉景寬',cap:40,base:41,cls:'不分班',note:''},
+{id:'GEAI1908',n:'基礎生物學',cr:2,t:2,g:2,col:'醫',d:4,p:[8,9],te:'張玉泉、李信珉、鄭光宏',cap:95,base:88,cls:'不分班',note:''},
+{id:'GEAI1909',n:'環境健康大數據資料分析暨視覺化實務',cr:3,t:2,g:2,col:'醫',d:2,p:[5,7],te:'鄭雅勻',cap:30,base:16,cls:'不分班',note:'英語授課'},
+{id:'GEAI1912',n:'生物統計與資訊',cr:2,t:2,g:2,col:'醫',d:3,p:[3,4],te:'鄭雅勻',cap:30,base:19,cls:'不分班',note:''},
+{id:'GEAI1913',n:'公共衛生學',cr:2,t:2,g:2,col:'醫',d:4,p:[5,6],te:'鄭雅勻',cap:40,base:18,cls:'不分班',note:''},
+{id:'GEAI1939',n:'共病時代─談人類與動物共通傳染病',cr:3,t:2,g:2,col:'醫',d:2,p:[2,4],te:'王文宏',cap:40,base:27,cls:'不分班',note:''},
+{id:'GEAI1940',n:'疾病瘟疫與文明',cr:3,t:2,g:2,col:'醫',d:5,p:[2,4],te:'王文宏',cap:40,base:36,cls:'不分班',note:''},
+{id:'GEAI1943',n:'危老年代',cr:2,t:2,g:2,col:'醫',d:2,p:[8,9],te:'李昇翰',cap:40,base:14,cls:'不分班',note:''},
+{id:'GEAI1944',n:'危險同居「人」：漫談居家有害生物',cr:3,t:2,g:2,col:'醫',d:1,p:[7,9],te:'李昇翰',cap:40,base:31,cls:'不分班',note:''},
+{id:'GEAI1945',n:'環境與人類健康',cr:2,t:2,g:2,col:'醫',d:3,p:[3,4],te:'李昇翰',cap:40,base:46,cls:'不分班',note:''},
+{id:'GEAI1946',n:'基礎外傷急救',cr:2,t:2,g:2,col:'醫',d:1,p:[3,4],te:'唐逸文',cap:30,base:15,cls:'不分班',note:''},
+{id:'GEAI1948',n:'人體生理功能解密：生理學入門',cr:3,t:2,g:2,col:'醫',d:3,p:[2,4],te:'柯瓊媛',cap:40,base:21,cls:'不分班',note:''},
+{id:'GEAI1950',n:'探索藥物：現實與電影中的藥物',cr:3,t:2,g:2,col:'醫',d:2,p:[5,7],te:'陳亮傑',cap:40,base:45,cls:'不分班',note:''},
+{id:'GEAI1952',n:'人類免疫與代謝',cr:2,t:2,g:2,col:'醫',d:2,p:[7,8],te:'陳彥樺',cap:30,base:22,cls:'不分班',note:''},
+{id:'GEAI1954',n:'基因中的演化之舞',cr:3,t:2,g:2,col:'醫',d:3,p:[5,7],te:'陳彥樺',cap:30,base:8,cls:'不分班',note:''},
+{id:'GEAI1964',n:'神經心理學：大腦與情緒',cr:3,t:2,g:2,col:'醫',d:5,p:[6,8],te:'楊仁豪',cap:40,base:20,cls:'不分班',note:''},
+{id:'GEAI1601',n:'心理學',cr:3,t:2,g:2,col:'社',d:1,p:[5,7],te:'邱文彬、鄭雯',cap:80,base:85,cls:'不分班',note:''},
+{id:'GEAI1609',n:'經濟學原理（一）',cr:3,t:2,g:2,col:'社',d:4,p:[2,4],te:'吳世傑',cap:40,base:44,cls:'不分班',note:''},
+{id:'GEAI1614',n:'經濟學',cr:3,t:2,g:2,col:'社',d:5,p:[6,8],te:'鄭子長',cap:30,base:36,cls:'不分班',note:''},
+{id:'GEAI1644',n:'創意手機遊戲程式設計',cr:3,t:2,g:2,col:'社',d:4,p:[2,4],te:'李春雄',cap:20,base:8,cls:'不分班',note:'限非應數、電機、機電、資工、材光、光電、資管、海工系學生修習'},
+{id:'GEAI1646',n:'漁業外交概論',cr:3,t:2,g:2,col:'社',d:5,p:[5,7],te:'高世明',cap:25,base:29,cls:'不分班',note:''},
+{id:'GEAI1649',n:'永續都市環境行為及心理學',cr:3,t:2,g:2,col:'社',d:5,p:[5,7],te:'謝旭昇',cap:80,base:84,cls:'不分班',note:''},
+{id:'GEAI1652',n:'智慧城市與智慧運輸趨勢、發展及課題研析',cr:3,t:2,g:2,col:'社',d:5,p:[5,7],te:'李予綱',cap:75,base:82,cls:'不分班',note:'演講／參訪'},
+{id:'GEAI1653',n:'國際金融',cr:3,t:2,g:2,col:'社',d:1,p:[6,8],te:'陳孟瑋',cap:30,base:34,cls:'不分班',note:''},
+{id:'GEAI1654',n:'剖析都市：數據分析方法與應用',cr:3,t:2,g:2,col:'社',d:5,p:[2,4],te:'李予綱',cap:75,base:70,cls:'不分班',note:''},
+{id:'GEAI1665',n:'全球政治',cr:3,t:2,g:2,col:'社',d:2,p:[6,8],te:'方志恒',cap:20,base:20,cls:'不分班',note:'英語授課'},
+{id:'GEAI1675',n:'性別教育',cr:2,t:2,g:2,col:'社',d:3,p:[3,4],te:'宋呈澔、林靜慧',cap:30,base:21,cls:'不分班',note:''},
+{id:'GEAI1678',n:'賽局導論',cr:3,t:2,g:2,col:'社',d:4,p:[6,8],te:'許嘉麟',cap:30,base:33,cls:'不分班',note:''},
+{id:'GEAI1683',n:'現代民事與商務法律導論',cr:2,t:2,g:2,col:'社',d:5,p:[3,4],te:'楊健弘',cap:30,base:26,cls:'不分班',note:''},
+{id:'GEAE2105',n:'莎劇與文化詮釋',cr:3,t:2,g:3,dim:1,d:4,p:[6,8],te:'林季怡',cap:50,base:62,cls:'不分班',note:'生成式AI素養微學程；國際素養微學程'},
+{id:'GEAE2144',n:'美學與美感體驗',cr:2,t:2,g:3,dim:1,d:3,p:[3,4],te:'王以亮',cap:50,base:57,cls:'不分班',note:''},
+{id:'GEAE2204',n:'自由與責任',cr:3,t:2,g:3,dim:2,d:2,p:[2,4],te:'戴遠雄',cap:50,base:52,cls:'不分班',note:'國際素養微學程'},
+{id:'GEAE2209',n:'東方哲學思想（二）',cr:2,t:2,g:3,dim:2,d:1,p:[3,4],te:'陳立驤',cap:50,base:64,cls:'不分班',note:''},
+{id:'GEAE2301',n:'海洋文化',cr:3,t:2,g:3,dim:3,d:4,p:[5,7],te:'江政寬',cap:80,base:96,cls:'不分班',note:'日本研究學程等'},
+{id:'GEAE2346',n:'西洋政治思想史',cr:3,t:2,g:3,dim:3,d:4,p:[5,7],te:'楊尚儒',cap:50,base:88,cls:'不分班',note:''},
+{id:'GEAE2432',n:'流行音樂、科技與社會',cr:3,t:2,g:3,dim:4,d:2,p:[5,7],te:'王啟仲',cap:70,base:72,cls:'不分班',note:'文化產業創新學程'},
+{id:'GEAE2447',n:'故事創意與AI繪本創作',cr:3,t:2,g:3,dim:4,d:4,p:[2,4],te:'黃郁晴',cap:55,base:78,cls:'不分班',note:'生成式AI素養微學程'},
+{id:'GEAE2526',n:'地球生命概論',cr:3,t:2,g:3,dim:5,d:3,p:[2,4],te:'邊安台',cap:70,base:58,cls:'不分班',note:'優先選修課程（優先條件：全英語學士專班學生）；英語授課'},
+{id:'GEAE2515',n:'生醫桂冠的故事',cr:2,t:2,g:3,dim:5,d:4,p:[6,7],te:'許晉銓',cap:85,base:90,cls:'不分班',note:''},
+{id:'GEAE2610',n:'環境倫理與環境政策',cr:2,t:2,g:3,dim:6,d:2,p:[3,4],te:'吳偉寧',cap:73,base:75,cls:'不分班',note:'臺灣研究學程等'},
+{id:'GEAE2634',n:'環境科學與污染防治',cr:2,t:2,g:3,dim:6,d:1,p:[3,4],te:'陳則綸',cap:50,base:44,cls:'不分班',note:''},
+{id:'GEAE2613',n:'氣候變遷與調適',cr:3,t:2,g:3,dim:6,d:1,p:[5,7],te:'劉叔秋等',cap:80,base:90,cls:'不分班',note:'環境教育學程等'}];
+var NAME={BM101:'會計學（一）',BM105:'經濟學（一）',BM115:'微積分'};C.forEach(function(c){NAME[c.id]=c.n});
+var taken=['BM101','BM105','BM115'];
+var PGM={name:'行銷管理學程',unit:'企管系',min:15,coreNeed:2,outMin:6,core:['行銷管理','行銷研究','行銷個案'],elect:[{n:'消費者行為',d:'企管系'},{n:'整合行銷溝通',d:'企管系'},{n:'社會行銷',d:'政經系'},{n:'電子商務',d:'資管系'}]};
+var PGN=['行銷管理學程','會計學程','人力資源管理學程','金融工程學程','環境教育學程'];
+var pgSel='行銷管理學程';
+function pgFind(n){return C.filter(function(x){return x.n===n&&x.col!=='管'})[0]}
+function pgCourse(x,name){name=name||PGM.name;if(name===PGM.name){return PGM.core.indexOf(x.n)>-1||PGM.elect.some(function(e){return e.n===x.n})||(x.note||'').indexOf(name)>-1}return (x.note||'').indexOf(name)>-1}
 var STU=[{y:1,miss:0},{y:1,miss:1},{y:2,miss:2},{y:2,miss:0},{y:2,miss:1},{y:3,miss:3},{y:3,miss:1},{y:3,miss:0},{y:4,miss:4},{y:4,miss:0},{y:4,miss:1}];
-var stage=0,pts={},wish=[],keep={},flash='',note='',q='',filt=-1,role=0,YEAR=2,apps=[],nudged=false,openO={},fullO={},drag=null;
-function resetAll(){stage=0;YEAR=2;pts={};wish=[];keep={};C.forEach(function(c){if(c.t===0)keep[c.id]=true});flash='';note='';q='';filt=-1;role=0;apps=mkApps();nudged=false;openO={};fullO={};drag=null}
+var stage=0,pts={},wish=[],keep={},flash='',note='',q='',filt=-1,role=0,YEAR=2,apps=[],nudged=false,openO={},fullO={},drag=null,cmp=[],plans={},tags={},career='',hideClash=false,xc='',revOpen={},myRev={},chat=[],chatIn='',fold={},compact=false,fq=null;
+function resetAll(){stage=0;YEAR=2;pts={};wish=[];keep={};C.forEach(function(c){if(c.t===0)keep[c.id]=true});flash='';note='';q='';filt=-1;role=0;apps=mkApps();nudged=false;openO={};fullO={};drag=null;cmp=[];plans={};tags={};career='';hideClash=false;xc='';revOpen={};myRev={};chat=[];chatIn='';fold={};compact=false;fq=newFq();pgSel=PGN[0];setYear(2)}
 resetAll();
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function sec(title){var s=el('section');if(title)s.appendChild(el('h2',null,title));return s}
 function bar(label,v,max,over){var w=el('div');var r=el('div','row');r.appendChild(el('span',null,label));r.appendChild(el('span',null,v+' / '+max));
 var b=el('div','bar'+(over?' over':''));var i=el('i');i.style.width=Math.min(100,v/max*100)+'%';b.appendChild(i);w.appendChild(r);w.appendChild(b);return w}
 function byId(id){return C.filter(function(c){return c.id===id})[0]}
-function met(c){return !c.pre||taken.indexOf(c.pre)>-1}
-function clash(a,b){return a.d===b.d&&a.p[0]<=b.p[1]&&b.p[0]<=a.p[1]}
-function when(c){return '週'+DAYS[c.d-1]+' 第'+c.p[0]+'–'+c.p[1]+'節'}
+function yrMsg(c){var n=c.note||'';if(YEAR<2&&/限大二以上/.test(n))return '「'+c.n+'」限大二以上選修，大一不能選。';if(YEAR>1&&/年級：大一/.test(n))return '「'+c.n+'」是大一的課，目前身分不能選。';
+if(/限醫學院大學部|限護理系/.test(n))return '「'+c.n+'」限醫學院或護理系學生修習，示範身分是企管系，不能選。';
+var m=/限非([^；]*?)(?:系|學生)/.exec(n);if(m&&m[1].indexOf('企管')>-1)return '「'+c.n+'」限非企管系學生修習，不能選。';
+if(/須經甄選/.test(n))return '「'+c.n+'」須經甄選才能修，無法直接加入志願。';return ''}
+function met(c){return !yrMsg(c)&&(!c.pre||taken.indexOf(c.pre)>-1)}
+function setYear(y){YEAR=y;taken.length=0;if(y>1)['BM101','BM105','BM115'].forEach(function(i){taken.push(i)});DONE=y>1?48:0;BOYA_DONE=y>1?5:0;DIMDONE=y>1?[1,2]:[];C.forEach(function(c){if(c.t===0)keep[c.id]=y>1});wish=wish.filter(function(i){return !yrMsg(byId(i))});Object.keys(pts).forEach(function(i){if(yrMsg(byId(i)))delete pts[i]})}
+function slots(c){var r=[[c.d,c.p[0],c.p[1]]];if(c.x)r.push(c.x);return r}
+function clash(a,b){return slots(a).some(function(u){return slots(b).some(function(v){return u[0]===v[0]&&u[1]<=v[2]&&v[1]<=u[2]})})}
+function when(c){return slots(c).map(function(u){return '週'+DAYS[u[0]-1]+' 第'+(u[1]===u[2]?u[1]:u[1]+'–'+u[2])+'節'}).join('、')}
 function cand(){return C.filter(function(c){return c.t===0?keep[c.id]:(c.t===2&&pts[c.id]>0)||wish.indexOf(c.id)>-1})}
 function pairs(l){var r=[];for(var i=0;i<l.length;i++)for(var j=i+1;j<l.length;j++)if(clash(l[i],l[j]))r.push([l[i],l[j]]);return r}
 function catSum(g){return C.filter(function(c){return c.t===2&&c.g===g}).reduce(function(s,c){return s+(pts[c.id]||0)},0)}
@@ -158,10 +438,10 @@ function overPts(){return G.some(function(n,i){return catSum(i)>100})}
 function comp(c){var r=c.base/c.cap;return r>=1?'競爭激烈':r>=0.8?'偏熱':'名額充裕'}
 function refr(c){var r=c.base/c.cap,lo=Math.min(95,Math.round(r*70/5)*5);return [lo,Math.min(100,lo+25)]}
 function demand(c){return c.base+(cand().indexOf(c)>-1?1:0)}
-var SH={2:.2,3:.35,4:.45};
+var SH={1:.1,2:.2,3:.35,4:.45};
 function p0(c){var d=demand(c);return d<=c.cap?100:Math.round(c.cap/d*100)}
 function padj(c){var d=demand(c);if(d<=c.cap)return 100;
-if(c.t===2&&stage===0){var v=pts[c.id]||0;if(!v)return null;var r=refr(c),lo=r[0],hi=r[1];if(v>=hi)return 90;if(v>=lo)return Math.round(50+(v-lo)/Math.max(1,hi-lo)*40);return Math.max(3,Math.round(v/Math.max(1,lo)*45))}
+if(c.t===2&&stage!==1){var v=pts[c.id]||0;if(!v)return null;var r=refr(c),lo=r[0],hi=r[1];if(v>=hi)return 90;if(v>=lo)return Math.round(50+(v-lo)/Math.max(1,hi-lo)*40);return Math.max(3,Math.round(v/Math.max(1,lo)*45))}
 if(c.t===1){var up=0;[2,3,4].forEach(function(y){if(y>YEAR)up+=SH[y]});return Math.max(0,Math.min(100,Math.round((c.cap-d*up)/(d*SH[YEAR])*100)))}
 return p0(c)}
 function risk(p){return p>=80?['b-g','低風險']:p>=50?['b-y','中風險']:['b-r','高風險']}
@@ -171,6 +451,7 @@ for(var j=0;j<i;j++)if(clash(c,byId(wish[j])))return '與志願 '+(j+1)+' 衝堂
 var k=C.filter(function(x){return x.t===0&&keep[x.id]&&clash(c,x)})[0];if(k)return '與必修「'+k.n+'」衝堂，會保留必修，此志願落空';
 var g=C.filter(function(x){return x.t===2&&pts[x.id]>0&&x.id!==c.id&&clash(c,x)})[0];if(g)return '與初選 1 的「'+g.n+'」衝堂';return ''}
 function setPt(c,v){v=Math.max(0,Math.min(100,Math.round(v)||0));
+if(v>0&&yrMsg(c)){flash=yrMsg(c);draw();return}
 if(v>0&&!pts[c.id]&&catCnt(c.g)>=3){flash='「'+G[c.g]+'」每類最多填三門，請先把其他課的點數歸零。';draw();return}
 flash='';note='';if(v>0)pts[c.id]=v;else delete pts[c.id];draw()}
 function ptCtl(c){var w=el('div','pt'),v=pts[c.id]||0;
@@ -178,41 +459,20 @@ var m=el('button','mini','−');m.setAttribute('aria-label','減 10 點：'+c.n)
 var i=el('input');i.type='number';i.min=0;i.max=100;i.step=5;i.value=v;i.setAttribute('aria-label',c.n+' 點數');i.onchange=function(){setPt(c,Number(i.value))};
 var p=el('button','mini','+');p.setAttribute('aria-label','加 10 點：'+c.n);p.disabled=v>=100;p.onclick=function(){setPt(c,v+10)};
 w.appendChild(m);w.appendChild(i);w.appendChild(p);return w}
-var OUT={
-CSE210:[['陣列與鏈結','樹與圖','排序與搜尋'],[30,40,30],'lin'],
-CSE220:[['邏輯與證明','集合與關係','圖論基礎'],[35,40,25],'chen'],
-MATH12:[['多變數函數','重積分','級數'],[35,40,25],'wang'],
-PHY110:[['力學','熱學','波動'],[30,40,30],'zhang'],
-CSE330:[['分治與動態規劃','貪婪法','複雜度分析'],[30,40,30],'huang'],
-CSE345:[['關聯式模型','SQL 查詢','交易與索引'],[25,35,40],'lee'],
-CSE360:[['使用者研究','原型設計','可用性評估'],[0,30,70],'wu'],
-CSE372:[['監督式學習','模型評估','神經網路入門'],[30,30,40],'zhou'],
-GN101:[['論證與寫作','口語表達','資料閱讀'],[0,30,70],'zhou2'],
-GN102:[['生活會話','語音與拼音','文化與歌謠'],[20,30,50],'su'],
-GL101:[['學術文章閱讀','摘要與寫作','字彙策略'],[30,30,40],'liu'],
-GL102:[['聽力策略','簡報口說','小組討論'],[0,30,70],'lin2'],
-GX101:[['海洋史','港口與貿易','環境議題'],[30,40,30],'zheng'],
-GX102:[['永續目標','能源與氣候','社區行動'],[0,40,60],'zeng'],
-GX103:[['藝術流派','展覽參訪','作品評論'],[0,50,50],'cai'],
-GB101:[['倫理學','知識論','生活議題討論'],[30,40,30],'xu'],
-GB102:[['原住民與移民','殖民與現代化','當代社會'],[30,40,30],'lai'],
-GS101:[['服務規劃','社區實作','反思報告'],[0,0,100],'ye'],
-GS102:[['服務時數','場域實作','心得分享'],[0,0,100],'he'],
-GH101:[['水中安全','基本泳姿','體能訓練'],[0,0,100],'luo'],
-GH102:[['呼吸與伸展','基礎體位','放鬆練習'],[0,0,100],'jian'],
-GH103:[['握拍與步法','發球與擊球','雙打戰術'],[0,0,100],'jiang']};
+var OUT={};
 var OLAB=['期中','期末','平時'];
-function outl(c){var o=OUT[c.id]||[['主題一','主題二','主題三'],[30,40,30],'teacher'];return {tp:o[0],gr:o[1],em:o[2]+'@example.edu.tw'}}
+function outl(c){var o=OUT[c.id]||[['課程簡介與規則','核心主題','期末報告與評量'],[30,40,30],'teacher'];return {tp:o[0],gr:o[1],em:o[2]+'@example.edu.tw'}}
 function outBtn(c){var b=el('button','mini',openO[c.id]?'收起大綱':'大綱');b.setAttribute('aria-expanded',String(!!openO[c.id]));b.setAttribute('aria-label',(openO[c.id]?'收起':'查看')+'課程大綱：'+c.n);b.onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();openO[c.id]=!openO[c.id];draw()};return b}
 function outCard(c){var o=outl(c),w=el('div','ocard'),tp=el('div','otp'),gb=el('div','ogr'),parts=[];
 o.tp.forEach(function(t,i){tp.appendChild(el('span','otile t'+i,t))});
 o.gr.forEach(function(v,i){if(v>0){var s=el('span','oseg g'+i,OLAB[i]+' '+v+'%');s.style.flex=String(v);gb.appendChild(s);parts.push(OLAB[i]+v+'%')}});
 w.setAttribute('role','group');w.setAttribute('aria-label',c.n+' 課程大綱摘要：主題 '+o.tp.join('、')+'；評分 '+parts.join('、'));
-w.appendChild(tp);w.appendChild(gb);w.appendChild(el('small',null,'教師信箱：'+o.em+'（示意）'));
+var rb=remBox(c);if(rb)w.appendChild(rb);w.appendChild(tp);w.appendChild(gb);w.appendChild(el('small',null,'教師信箱：'+o.em+'（示意）'));if(!OUT[c.id])w.appendChild(el('small',null,'主題與評分比例為示意，正式版顯示教師上傳的大綱。'));
 var fb=el('button','mini',fullO[c.id]?'收合完整大綱':'看完整大綱');fb.style.justifySelf='start';fb.onclick=function(){fullO[c.id]=!fullO[c.id];draw()};w.appendChild(fb);
 if(fullO[c.id])w.appendChild(el('p','note','第 1–8 週：'+o.tp[0]+'、'+o.tp[1]+'。第 9–16 週：'+o.tp[2]+'與期末作業。（示意內容，正式版顯示教師上傳的完整大綱）'));
-return w}
+w.appendChild(rvBlock(c));return w}
 function addWishAt(id,pos){var c=byId(id);if(!c||c.t===0)return;
+if(yrMsg(c)){flash=yrMsg(c);draw();return}
 if(!met(c)){flash='「'+c.n+'」需先修過「'+NAME[c.pre]+'」，目前無法加入志願。';draw();return}
 var ix=wish.indexOf(id);if(ix>-1){wish.splice(ix,1);if(pos!=null&&ix<pos)pos--}else if(wish.length>=20){flash='志願序最多 20 門。';draw();return}
 if(pos==null||pos>wish.length)pos=wish.length;wish.splice(pos,0,id);flash='';note='';draw()}
@@ -220,25 +480,228 @@ function dz(x,fn){x.ondragover=function(e){e.preventDefault();if(x.className.ind
 x.ondragleave=function(){x.className=x.className.replace(' over','')};
 x.ondrop=function(e){e.preventDefault();x.className=x.className.replace(' over','');if(drag){var d=drag.id;drag=null;fn(d)}}}
 
-function stage1(L){G.forEach(function(gn,gi){var sum=catSum(gi),box=el('div','catc');
+
+function meta(c){return c.id+(c.dim?'｜向度'+c.dim:'')+'｜'+(c.cls||'不分班')+'｜'+(c.t===0?'必':'選')+'｜'+c.cr+' 學分'}
+function remBox(c){var b=yrMsg(c),n=c.note||'',l=[];n.split('；').forEach(function(p){p=p.trim();if(!p)return;if(/^(限|須|建議|請|預計|第一週|本課程|職前)/.test(p)||/不予加簽|須經|不落地/.test(p)){if(b&&/限大二以上|年級：大一|限醫學院|限護理系|限非|須經甄選/.test(p))return;l.push(p)}});
+if(!b&&!l.length)return null;var w=el('div',b?'warn':'rem');w.setAttribute('role','note');if(b)w.appendChild(el('strong',null,'你目前不能選：'+b));l.forEach(function(t){w.appendChild(el('div',null,'提醒：'+t))});return w}
+function noteLn(c){return c.note?'備註：《講授類》'+c.note:''}
+function prob(c){var a=padj(c);return a==null?p0(c):a}
+function altSec(R){var S=sec('替代課程建議'),cs=cand(),any=false;
+S.appendChild(el('p','sub','志願的選上機率偏低時，推薦同類、不衝堂、機率較高的課當備案（模擬估算）。'));
+cs.filter(function(c){return c.t!==0}).forEach(function(c){var pc=prob(c);if(pc>=50)return;
+var alts=C.filter(function(x){return x.t!==0&&x.t===c.t&&(c.t!==2||x.g===c.g)&&cs.indexOf(x)<0&&met(x)&&prob(x)>pc&&!cs.some(function(y){return y!==c&&y.id!==x.id&&clash(x,y)})}).sort(function(a,b){return prob(b)-prob(a)}).slice(0,2);
+any=true;var d=el('div','warn','「'+c.n+'」選上機率約 '+pc+'%。'+(alts.length?'備案：':'目前沒有合適的同類備案。'));
+alts.forEach(function(x){var b=el('button','mini','加入志願序備案：'+x.n+'（約 '+prob(x)+'%）');b.style.marginLeft='6px';b.onclick=function(){addWishAt(x.id)};d.appendChild(b)});S.appendChild(d)});
+if(!any)S.appendChild(el('div','ok',cs.some(function(c){return c.t!==0})?'目前候選課程的選上機率都在 50% 以上，暫時不需要備案。':'加入候選課程後，這裡會建議機率偏低課程的備案。'));R.appendChild(S)}
+function cmpBtn(c){var on=cmp.indexOf(c.id)>-1,b=el('button','mini',on?'取消比較':'比較');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',(on?'取消比較：':'加入比較：')+c.n);b.onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();if(on)cmp.splice(cmp.indexOf(c.id),1);else{if(cmp.length>=3)cmp.shift();cmp.push(c.id)}draw()};return b}
+function cmpSec(R){var S=sec('課程比較');
+if(cmp.length<2){S.appendChild(el('p','sub',cmp.length?'再選一門，就能並排比較。':'在志願序頁的課程旁按「比較」，最多三門並排比較。'));R.appendChild(S);return}
+var w=el('div','cmpt'),t=el('table'),hr=el('tr');hr.appendChild(el('th',null,''));var cs=cmp.map(byId);cs.forEach(function(c){hr.appendChild(el('th',null,c.n))});t.appendChild(hr);
+var cl=cand();
+[['課號／班別',function(c){return c.id+'｜'+(c.cls||'不分班')}],['必選修',function(c){return c.t===0?'必':'選'}],['類別',function(c){return T[c.t]+(c.t===2?'・'+G[c.g]+colLbl(c):'')}],['老師',function(c){return c.te}],['時間',when],['學分',function(c){return c.cr+' 學分'}],['限修',function(c){return c.cap}],['同學評價：對未來的幫助（示意）',function(c){var t=rvTop(c,0);return t.o+' '+t.p+'%'}],['同學評價：理論與實務（示意）',function(c){var t=rvTop(c,1);return t.o+' '+t.p+'%'}],['點選（模擬）',function(c){return demand(c)}],['選上機率（模擬）',function(c){return prob(c)+'%'}],['與目前候選衝堂',function(c){var x=cl.filter(function(y){return y!==c&&clash(c,y)});return x.length?x.map(function(y){return y.n}).join('、'):'無'}]].forEach(function(r){var tr=el('tr');tr.appendChild(el('th',null,r[0]));cs.forEach(function(c){tr.appendChild(el('td',null,r[1](c)))});t.appendChild(tr)});
+w.appendChild(t);S.appendChild(w);R.appendChild(S)}
+function planSec(R){var S=sec('多組課表方案');S.appendChild(el('p','sub','先存下不同的配點與志願組合，再切換比較，選出最合適的一組。'));
+['A','B','C'].forEach(function(k){var r=el('div','wrow'),pl=plans[k],g=el('div','grow');g.appendChild(el('strong',null,'方案 '+k));
+var tp=pl?pl.wish.length+' 門志願、配點 '+pl.sum+' 點':'尚未儲存';g.appendChild(el('small',null,tp));r.appendChild(g);
+var sv=el('button','mini','儲存目前');sv.setAttribute('aria-label','把目前內容儲存為方案 '+k);sv.onclick=function(){plans[k]={pts:JSON.parse(JSON.stringify(pts)),wish:wish.slice(),keep:JSON.parse(JSON.stringify(keep)),sum:Object.keys(pts).reduce(function(a,i){return a+(pts[i]||0)},0)};flash='';note='已儲存為方案 '+k;draw()};
+var ld=el('button','mini','載入');ld.setAttribute('aria-label','載入方案 '+k);ld.disabled=!pl;ld.onclick=function(){pts=JSON.parse(JSON.stringify(pl.pts));wish=pl.wish.slice();keep=JSON.parse(JSON.stringify(pl.keep));flash='';note='已載入方案 '+k;draw()};
+r.appendChild(sv);r.appendChild(ld);S.appendChild(r)});R.appendChild(S)}
+
+var GRAD=128,DONE=48,NEED=[0,2,2,0,0,1],BOYA_DONE=5,BOYA_REQ=13,DIMDONE=[1,2],DIMN={1:'美學與文化詮釋',2:'道德哲學與生命教育',3:'公民與全球視野',4:'科技與社會',5:'物質與生命世界本質',6:'自然環境、生態及其永續'};
+function dimPl(d){return cand().filter(function(c){return c.t===2&&c.g===3&&c.dim===d}).reduce(function(s,c){return s+c.cr},0)}
+function dimLack(d){return Math.max(0,2-dimPl(d))}
+var TAGS=['會計財務','行銷','法律與人資','語言','資料分析','設計','人文藝術','社會永續','自然與環境','服務','運動健康'];
+var TG={GENL0001:['語言'],GENL0001B:['語言'],GENL0001C:['語言'],GENL0001D:['語言'],GENL0001E:['語言'],GENL0001F:['語言'],GENL0001G:['語言'],GENL0001I:['語言'],GENL0001J:['語言'],GENL0001K:['語言'],GENL0001L:['語言'],GENL0001M:['語言'],GENL0001N:['語言'],GENL0003:['語言','人文藝術'],GENL0004:['語言','人文藝術'],GENL0005:['語言','人文藝術'],GENL0006:['語言','人文藝術'],GEEN004:['語言'],GEEN004A:['語言'],GEEN116:['語言'],GEEN116A:['語言'],GEEN116B:['語言'],GEEN116C:['語言'],GEEN116D:['語言'],GEEN116E:['語言'],GEEN117:['語言'],GEEN117A:['語言'],GEEN117B:['語言'],GEEN117C:['語言'],GEEN117D:['語言'],GEEN117E:['語言'],GEAIE702:['語言'],GEAIE705:['語言'],GEAP207:['語言','資料分析'],GEAIE610:['語言'],GEAIE700:['語言','人文藝術'],GEAIE804:['語言','人文藝術'],GESP205:['語言'],GESP207:['語言'],GESP211:['語言'],GESP401:['語言'],GESP406:['語言','人文藝術'],GESP408:['語言'],GESP409:['語言'],GESP410:['語言'],GESP412:['人文藝術'],GEPE102:['運動健康'],GEPE102A:['運動健康'],GEPE102B:['運動健康'],GEPE102C:['運動健康'],GEPE102D:['運動健康'],GEPE102E:['運動健康'],GEPE102F:['運動健康'],GEPE102G:['運動健康'],GEPE102H:['運動健康'],GEPE102I:['運動健康'],GEPE102J:['運動健康'],GEPE102K:['運動健康'],GEPE102L:['運動健康'],GEPE102M:['運動健康'],GEPE102N:['運動健康'],GEPE102O:['運動健康'],GEPE102P:['運動健康'],GEPE102Q:['運動健康'],GEPE102R:['運動健康'],GEPE102S:['運動健康'],GEPE102T:['運動健康'],GEPE102U:['運動健康'],GEPE203:['運動健康'],GEPE203A:['運動健康'],GEPE203B:['運動健康'],GEPE215:['運動健康'],GEPE215A:['運動健康'],GEPE215B:['運動健康'],GEPE215C:['運動健康'],GEPE215D:['運動健康'],GEPE215E:['運動健康'],GEPE215F:['運動健康'],GEPE215G:['運動健康'],GEPE215H:['運動健康'],GEPE215I:['運動健康'],GEPE217:['運動健康'],GEPE230:['運動健康'],GEPE205:['運動健康'],GEPE205A:['運動健康'],GEPE208:['運動健康'],GEPE210:['運動健康'],GEPE210A:['運動健康'],GEPE210B:['運動健康'],GEPE210C:['運動健康'],GEPE216:['運動健康'],GEPE223:['運動健康'],GEPE228:['運動健康'],GEPE211:['運動健康'],GEPE211A:['運動健康'],GEPE211B:['運動健康'],GEPE211C:['運動健康'],GEPE211D:['運動健康'],GEPE221:['運動健康'],GEPE221A:['運動健康'],GEPE227:['運動健康'],GEPE231:['運動健康'],GESL351:['服務'],GESL375:['服務'],GESL379:['服務'],GESL385:['運動健康','服務','社會永續'],GESL388:['服務','資料分析'],GESL392:['服務','社會永續'],GESL393:['服務','社會永續'],GESL409:['語言','服務'],GESL415:['服務'],GESL421:['服務'],GESL425:['服務'],GESL428:['服務'],GESL429:['服務','社會永續'],GEAI1017:['資料分析','設計'],GEAI1027:['設計'],GEAI1046:['設計'],GEAI1047:['設計'],GEAI1048:['人文藝術'],GEAI1069:['資料分析'],GEAI1072:['語言'],GEAI1079:['社會永續'],GEAI1311:['資料分析'],GEAI1311B:['資料分析'],GEAI1323:['資料分析'],GEAI1323B:['資料分析'],GEAI1324:['資料分析'],GEAI1328:['設計'],GEAI1328B:['設計'],GEAI1359:['資料分析'],GEAI1370:['資料分析','運動健康'],GEAI1370A:['資料分析','運動健康'],GEAI1213:['自然與環境'],GEAI1214:['自然與環境'],GEAI1250:['自然與環境'],GEAI1851:['資料分析','設計'],GEAI1852:['資料分析'],GEAI1855:['人文藝術'],GEAI1867:['人文藝術','運動健康'],GEAI1872:['人文藝術'],GEAI1875:['人文藝術'],GEAI2100:['語言'],GEAI2102:['語言'],GEAI2104:['語言'],GEAI2112:['語言'],GEAI2113:['人文藝術'],GEAI2114:['人文藝術'],GEAI2115:['人文藝術','社會永續'],GEAI2118:['人文藝術'],GEAI1771:['人文藝術'],GEAI1772:['語言'],GEAI1806:['人文藝術'],GEAI1826:['人文藝術'],GEAI1833:['人文藝術'],GEAI1126:['人文藝術'],GEAI1129:['人文藝術','社會永續'],GEAI1132:['語言','人文藝術'],GEAI1134:['人文藝術'],GEAI1149:['人文藝術'],GEAI1150:['人文藝術'],GEAI1706:['語言','人文藝術'],GEAI1727:['人文藝術'],GEAI1735:['語言'],GEAI1735A:['語言'],GEAI1750:['人文藝術'],GEAI1761:['語言','人文藝術'],GEAI1768:['人文藝術'],GEAI1579:['自然與環境'],GEAI1586:['自然與環境'],GEAI1592:['自然與環境'],GEAI1596:['社會永續','自然與環境'],GEAI1597:['社會永續','自然與環境'],GEAI1515:['自然與環境'],GEAI1524:['自然與環境'],GEAI1533A:['自然與環境'],GEAI1535:['自然與環境'],GEAI1548:['自然與環境'],GEAI1559:['自然與環境'],GEAI1566:['自然與環境'],GEAI1405:['會計財務'],GEAI1412:['法律與人資'],GEAI1412A:['法律與人資'],GEAI1415:['會計財務'],GEAI1415A:['會計財務'],GEAI1424:['資料分析'],GEAI1425:['行銷'],GEAI1426:['會計財務'],GEAI1426A:['會計財務'],GEAI1439:['資料分析'],GEAI1452:['法律與人資'],GEAI1465:['法律與人資'],GEAI1970:['自然與環境'],GEAI1978:['運動健康'],GEAI1983:['運動健康'],GEAI1985:['運動健康'],GEAI1986:['運動健康'],GEAI1987:['運動健康'],GEAI1988:['運動健康'],GEAI1990:['運動健康'],GEAI1992:['資料分析','運動健康'],GEAI1965:['運動健康'],GEAI1969:['運動健康'],GEAI1904:['自然與環境'],GEAI1907:['運動健康'],GEAI1908:['自然與環境'],GEAI1909:['資料分析','自然與環境','運動健康'],GEAI1912:['資料分析','自然與環境'],GEAI1913:['運動健康'],GEAI1943:['運動健康'],GEAI1944:['自然與環境'],GEAI1945:['自然與環境','運動健康'],GEAI1946:['運動健康'],GEAI1948:['運動健康'],GEAI1950:['自然與環境'],GEAI1952:['運動健康'],GEAI1954:['自然與環境'],GEAI1964:['法律與人資','運動健康'],GEAI1601:['法律與人資'],GEAI1609:['會計財務'],GEAI1614:['會計財務'],GEAI1644:['資料分析','設計'],GEAI1646:['社會永續'],GEAI1649:['法律與人資','社會永續','自然與環境'],GEAI1652:['社會永續'],GEAI1653:['會計財務'],GEAI1654:['社會永續'],GEAI1665:['社會永續'],GEAI1675:['社會永續'],GEAI1678:['資料分析'],GEAI1683:['法律與人資'],BM315:['會計財務'],BM316:['行銷','資料分析'],BM341:['行銷','設計'],BM345:['語言'],BM346:['會計財務'],BM369:['法律與人資'],BM412:['法律與人資'],BM416:['會計財務'],GEAI1601:['法律與人資','社會永續'],GEAI1609:['會計財務'],GEAI1652:['資料分析','社會永續'],GEAI1678:['資料分析'],GEAI1683:['法律與人資'],GEAI1978:['運動健康'],GEAI1950:['自然與環境'],GEAI1987:['運動健康'],GEAI1126:['人文藝術'],GEAI2100:['語言'],GEAI2104:['語言'],GEAI1559:['自然與環境'],GEAI1597:['自然與環境','社會永續'],GEAI1359:['資料分析'],GEAI1027:['設計'],GEAI1072:['語言'],GEAE2105:['人文藝術'],GEAE2144:['人文藝術','設計'],GEAE2204:['人文藝術'],GEAE2209:['人文藝術'],GEAE2301:['人文藝術','社會永續'],GEAE2346:['人文藝術','社會永續'],GEAE2432:['設計','人文藝術'],GEAE2447:['設計'],GEAE2526:['自然與環境'],GEAE2515:['自然與環境'],GEAE2610:['自然與環境','社會永續'],GEAE2634:['自然與環境'],GEAE2613:['自然與環境','社會永續'],GH103:['運動健康']};
+C.forEach(function(c){if(c.col==='醫'&&TG[c.id])TG[c.id]=TG[c.id].filter(function(k){return k!=='運動健康'||/健康|急救|照護|生理|衛生/.test(c.n)});if(c.id==='GEAI1964'&&TG[c.id])TG[c.id]=TG[c.id].filter(function(k){return k!=='法律與人資'})});
+var CAR={'會計與財務':['BM315','BM346','BM416','GEAI1609'],'行銷企劃':['BM316','BM341','BM345','GEAI1027'],'人資與法務':['BM369','BM412','GEAI1683','GEAI1601'],'公部門與社會服務':['GEAI1652','GEAE2301','GEAE2346','GESL385']};
+function okAdd(x,cs){return cs.indexOf(x)<0&&met(x)&&!cs.some(function(y){return clash(x,y)})}
+function planned(g){return cand().filter(function(c){return c.t===2&&c.g===g}).reduce(function(s,c){return s+c.cr},0)}
+function lack(g){return Math.max(0,NEED[g]-planned(g))}
+function addBtn(x,txt){var b=el('button','mini',txt||'加入志願序');b.style.marginLeft='6px';b.setAttribute('aria-label','加入志願序：'+x.n);b.onclick=function(){addWishAt(x.id)};return b}
+
+function boyaBlock(L,cs){L.appendChild(el('p','sub','博雅課程：必修 13 學分、至少修 4 個向度；管理學院須在向度五、六各至少 2 學分（依通識教育課程架構，已修學分為示意）。'));
+var dims={};DIMDONE.forEach(function(d){dims[d]=1});cs.filter(function(c){return c.t===2&&c.g===3}).forEach(function(c){dims[c.dim]=1});
+var bp=cs.filter(function(c){return c.t===2&&c.g===3}).reduce(function(s,c){return s+c.cr},0);
+L.appendChild(bar('博雅學分：已修 '+BOYA_DONE+' ＋ 本學期候選 '+bp,BOYA_DONE+bp,BOYA_REQ,false));
+L.appendChild(el('p','note','已涵蓋 '+Object.keys(dims).length+' / 至少 4 個向度'));
+[5,6].forEach(function(d){var r=el('div','crow'),l=el('div');l.appendChild(el('strong',null,'博雅向度'+d+'・'+DIMN[d]));var lk=dimLack(d),pc=cs.filter(function(c){return c.t===2&&c.g===3&&c.dim===d})[0];
+if(lk===0){l.appendChild(el('small',null,'已規劃「'+pc.n+'」，選上就補滿（至少 2 學分）'));r.appendChild(l);L.appendChild(r);return}
+l.appendChild(el('small',null,'還缺 '+lk+' 學分'));r.appendChild(l);
+var best=C.filter(function(x){return x.t===2&&x.g===3&&x.dim===d&&okAdd(x,cs)}).sort(function(a,b){return prob(b)-prob(a)})[0];
+if(best){var dv=el('div');dv.appendChild(el('small',null,'再選「'+best.n+'」就補滿（約 '+prob(best)+'%）'));dv.appendChild(addBtn(best));r.appendChild(dv)}else r.appendChild(el('small',null,'目前沒有不衝堂的課可補'));L.appendChild(r)})}
+function progSec(L){L.appendChild(el('h2',null,'畢業進度（示意）'));
+if(YEAR===1)L.appendChild(el('p','note','大一示範：已修學分從 0 開始；大一的必修課程本版未收錄，各類缺額仍為示意資料。'));
+var cs=cand(),tot=cs.reduce(function(s,c){return s+c.cr},0);
+L.appendChild(bar('畢業學分：已修 '+DONE+' ＋ 本學期候選 '+tot,DONE+tot,GRAD,DONE+tot>GRAD));
+L.appendChild(el('p','note','已修學分與各類缺額為示意資料；各系畢業規定不同，正式版由校務系統串接。專業必修、選修的門檻依各系規定。'));
+G.forEach(function(gn,g){if(g===3){var hh=el('div','crow');hh.appendChild(el('strong',null,'通識・博雅'));L.appendChild(hh);boyaBlock(L,cs);return}var r=el('div','crow'),l=el('div');l.appendChild(el('strong',null,'通識・'+gn));
+if(NEED[g]===0){l.appendChild(el('small',null,'已補滿'));r.appendChild(l);L.appendChild(r);return}
+var pl=planned(g),lk=lack(g),pc=cs.filter(function(c){return c.t===2&&c.g===g})[0];
+if(lk===0){l.appendChild(el('small',null,'已規劃「'+pc.n+'」，選上就補滿'));r.appendChild(l);L.appendChild(r);return}
+l.appendChild(el('small',null,'還缺 '+lk+' 學分'+(pl?'（已規劃 '+pl+' 學分）':'')));r.appendChild(l);
+var best=C.filter(function(x){return x.t===2&&x.g===g&&okAdd(x,cs)}).sort(function(a,b){return prob(b)-prob(a)})[0];
+if(best){var d=el('div');d.appendChild(el('small',null,(best.cr>=lk?'再選「'+best.n+'」就補滿（約 '+prob(best)+'%）':'再選「'+best.n+'」補 '+best.cr+' 學分，仍缺 '+(lk-best.cr)+'（約 '+prob(best)+'%）')));d.appendChild(addBtn(best));r.appendChild(d)}
+else r.appendChild(el('small',null,'目前沒有不衝堂的課可補'));L.appendChild(r)})}
+function recList(){var cs=cand(),pick=Object.keys(tags).filter(function(k){return tags[k]}),cl=career?CAR[career]:[];
+return C.filter(function(x){return x.t!==0&&okAdd(x,cs)}).map(function(x){var sc=0,why=[],tg=(TG[x.id]||[]).filter(function(k){return pick.indexOf(k)>-1});
+if(tg.length){sc+=3*tg.length;why.push('符合興趣「'+tg.join('、')+'」')}
+if(x.t===2&&lack(x.g)>0){sc+=4;why.push('補「'+G[x.g]+'」缺的學分')}
+if(x.t===2&&x.g===3&&(x.dim===5||x.dim===6)&&dimLack(x.dim)>0){sc+=6;why.push('補「博雅向度'+x.dim+'」（管理學院須各修 2 學分）')}
+if(cl.indexOf(x.id)>-1){sc+=3;why.push('與「'+career+'」相關')}
+var pr=prob(x);if(pr>=50)sc+=1;else sc-=2;
+return {c:x,sc:sc,why:why,pr:pr}}).filter(function(r){return r.why.length}).sort(function(a,b){return b.sc-a.sc}).slice(0,4)}
+function recSec(L){var h=el('h2',null,'課程推薦（示範版：規則比對，正式版接 AI 模型）');h.style.marginTop='16px';L.appendChild(h);
+L.appendChild(el('p','sub','依你的年級（影響選上機率）、還缺的學分、興趣標籤與目標職業，比對推薦。'));
+L.appendChild(el('p','sub','興趣標籤（可複選）'));var ch=el('div','chips');
+TAGS.forEach(function(k){var b=el('button','chip',k);b.setAttribute('aria-pressed',String(!!tags[k]));b.onclick=function(){tags[k]=!tags[k];draw()};ch.appendChild(b)});L.appendChild(ch);
+L.appendChild(el('p','sub','目標職業（示意對應）'));var cc=el('div','chips');
+Object.keys(CAR).forEach(function(k){var b=el('button','chip',k);b.setAttribute('aria-pressed',String(career===k));b.onclick=function(){career=career===k?'':k;draw()};cc.appendChild(b)});L.appendChild(cc);
+var rs=recList();if(!rs.length)L.appendChild(el('p','note','選幾個興趣標籤或目標職業，這裡會列出推薦的課。'));
+rs.forEach(function(r){var w=el('div','wrow'),g=el('div','grow');g.appendChild(el('strong',null,r.c.n));g.appendChild(el('small',null,T[r.c.t]+'｜'+r.c.te+'｜'+when(r.c)));g.appendChild(el('small',null,r.why.join('；')+'；約 '+r.pr+'%'));w.appendChild(g);w.appendChild(addBtn(r.c));L.appendChild(w)})}
+function progPage(L){progSec(L);recSec(L)}
+function pgRow(L,n,d,crd,cs){var c=pgFind(n),r=el('div','wrow'),g=el('div','grow');g.appendChild(el('strong',null,n));
+if(!c){g.appendChild(el('small',null,d+'｜'+crd+' 學分｜本版課表未收錄這門課'));r.appendChild(g);L.appendChild(r);return}
+g.appendChild(el('small',null,d+'｜'+c.cr+' 學分｜'+c.te+'｜'+when(c)));
+if(cs.indexOf(c)>-1){g.appendChild(el('small',null,'已在目前候選，選上就算入學程'));r.appendChild(g)}
+else if(okAdd(c,cs)){var pr=prob(c);g.appendChild(el('small',null,'選上機率約 '+pr+'%（模擬）'+(pr<50?'，偏低，建議同時排備案':'')));r.appendChild(g);r.appendChild(addBtn(c))}
+else{g.appendChild(el('small',null,'與目前候選衝堂，或尚未符合修課限制'));r.appendChild(g)}
+L.appendChild(r)}
+function pgPage(L){L.appendChild(el('h2',null,'學程規劃'));
+L.appendChild(el('p','note','畢業前的多元學習（交換、雙主修、輔系、學程）可擇一完成。本頁以學程為例：選一個學程，看還缺哪些課，再把課直接加入志願序。'));
+var ch=el('div','chips');PGN.forEach(function(n){var b=el('button','chip',n);b.setAttribute('aria-pressed',String(pgSel===n));b.onclick=function(){pgSel=n;draw()};ch.appendChild(b)});L.appendChild(ch);
+var cs=cand();
+if(pgSel===PGM.name){
+var hit=[];PGM.core.forEach(function(n){var c=cs.filter(function(x){return x.n===n})[0];if(c)hit.push({c:c,d:'企管系',core:true})});PGM.elect.forEach(function(e){var c=cs.filter(function(x){return x.n===e.n})[0];if(c)hit.push({c:c,d:e.d})});
+var tot=hit.reduce(function(s,h){return s+h.c.cr},0),out=hit.filter(function(h){return h.d!=='企管系'}).reduce(function(s,h){return s+h.c.cr},0),cc=hit.filter(function(h){return h.core}).length;
+L.appendChild(el('h2',null,'行銷管理學程・進度'));
+L.appendChild(bar('學程學分：已修 0 ＋ 本學期候選 '+tot,tot,PGM.min,false));
+L.appendChild(bar('核心課程（3 門任選 2 門）：候選 '+Math.min(cc,PGM.coreNeed)+' 門',Math.min(cc,PGM.coreNeed),PGM.coreNeed,false));
+L.appendChild(bar('本系所、雙主修、輔系以外的學分',Math.min(out,PGM.outMin),PGM.outMin,false));
+L.appendChild(el('p','note','學程學分共至少 15 學分，其中至少 6 學分須是本系所、雙主修及輔系以外的課程。選上的課才會算入，這裡以目前候選預先規劃。'));
+L.appendChild(el('h2',null,'核心課程（任選 2 門，每門 3 學分）'));
+PGM.core.forEach(function(n){pgRow(L,n,'企管系',3,cs)});
+L.appendChild(el('h2',null,'選修課程（每門 3 學分）'));
+PGM.elect.forEach(function(e){pgRow(L,e.n,e.d+(e.d==='企管系'?'':'（外系）'),3,cs)});
+L.appendChild(el('p','note','規劃表另有傳管所、企管碩士班等開設的選修課，大學部修習依各系所規定。申請需經系主任與學程負責人同意，教務處註冊組核定後才可修讀；修畢經審核後核發學程證書。依企管系公告之行銷管理學程規劃表（109 學年度上學期起適用）。'))}
+else{var list=C.filter(function(x){return pgCourse(x,pgSel)&&x.col!=='管'});
+L.appendChild(el('h2',null,pgSel+'・本學期有開、屬於這個學程的課'));
+if(!list.length)L.appendChild(el('p','note','目前課表中沒有標示屬於這個學程的課。'));
+list.forEach(function(c){var r=el('div','wrow'),g=el('div','grow');g.appendChild(el('strong',null,c.n));g.appendChild(el('small',null,T[c.t]+'｜'+c.cr+' 學分｜'+c.te+'｜'+when(c)));
+if(cs.indexOf(c)>-1){g.appendChild(el('small',null,'已在目前候選'));r.appendChild(g)}else if(okAdd(c,cs)){var pr=prob(c);g.appendChild(el('small',null,'選上機率約 '+pr+'%（模擬）'));r.appendChild(g);r.appendChild(addBtn(c))}else{g.appendChild(el('small',null,'與目前候選衝堂'));r.appendChild(g)}L.appendChild(r)});
+L.appendChild(el('p','note','學分規定與必選修門檻，由學校匯入各學程的規劃表後顯示進度；目前以「行銷管理學程」示範完整功能。'))}}
+
+function stage1(L){L.appendChild(viewBar([0,1,2,3,4,5].map(function(i){return 'cat'+i})));G.forEach(function(gn,gi){var sum=catSum(gi),box=el('div','catc');
 box.appendChild(bar(gn+(sum>100?'（超過 100 點）':'（每類 100 點、最多三門）'),sum,100,sum>100));
-C.filter(function(c){return c.t===2&&c.g===gi}).forEach(function(c){var r=el('div','crow'),l=el('div'),rg=refr(c);
-l.appendChild(el('strong',null,c.n));l.appendChild(el('small',null,c.te+'｜'+when(c)+'｜'+c.cr+' 學分'));
+var tot=C.filter(function(c){return c.t===2&&c.g===gi}).length,fk='cat'+gi,fl=isFold(fk,!(sum>0||(xc&&+xc.split(':')[0]===gi))),hr=el('div','tools');hr.appendChild(el('small',null,'共 '+tot+' 門'+(sum>0?'，已配 '+catCnt(gi)+' 門':'')));hr.appendChild(foldBtn(fk,!(sum>0||(xc&&+xc.split(':')[0]===gi))));box.appendChild(hr);if(fl){L.appendChild(box);return}
+if(SUBS[gi])box.appendChild(xcChips([gi]));if(gi===1)box.appendChild(el('p','note','英語文依入學英文成績分級（初級／中級／中高級／高級），須依分級選課；未依分級選課，修習及格學分不計。高級視同中高級抵免，畢業前修一門高級。另須修一門跨院選修的學術英文（EAP）或專業英文（ESP）。依西灣學院《學士班學生英文能力培育要點》（111 學年度起入學版）。'));
+C.filter(function(c){return c.t===2&&c.g===gi&&(!xc||+xc.split(':')[0]!==gi||c.col===xc.split(':').slice(1).join(':'))}).forEach(function(c){var r=el('div','crow'),l=el('div'),rg=refr(c);
+l.appendChild(el('strong',null,c.n));if(compact)l.appendChild(el('small',null,when(c)+'｜'+c.te));else{l.appendChild(el('small',null,meta(c)+'｜'+c.te));l.appendChild(el('small',null,when(c)))}
 l.appendChild(el('small',null,'只看人數：'+p0(c)+'%（點選 '+demand(c)+' / 名額 '+c.cap+'）'));
 var ad=padj(c),sm=el('small',null,ad==null?'依你的點數：配點後顯示':'依你的點數：約 '+ad+'%');if(ad!=null){var rk=risk(ad),bg=el('span','badge '+rk[0],rk[1]);bg.style.marginLeft='6px';sm.appendChild(bg)}l.appendChild(sm);
-l.appendChild(el('small',null,'參考投點 '+rg[0]+'–'+rg[1]+'（模擬）'));var ob=outBtn(c);ob.style.marginTop='6px';l.appendChild(ob);r.appendChild(l);r.appendChild(ptCtl(c));box.appendChild(r);if(openO[c.id])box.appendChild(outCard(c))});
+if(!compact)l.appendChild(el('small',null,'參考投點 '+rg[0]+'–'+rg[1]+'（模擬）'));var ob=outBtn(c);ob.style.marginTop='6px';l.appendChild(ob);r.appendChild(l);r.appendChild(ptCtl(c));box.appendChild(r);if(openO[c.id])box.appendChild(outCard(c))});
 L.appendChild(box)})}
+var SUBS={0:['中文思辨','本土語言'],1:['初級','中級','中高級'],2:['通','工','理','文','海','管','醫','社','EAP','ESP'],5:['體適能（大一）','水上','球類','體能與其他']};
+function colLbl(c){return c.col?(c.g===2&&c.col.length===1?'（'+c.col+'）':'・'+c.col):''}
+function subLbl(g,k){return G[g]+(g===2&&k.length===1?'（'+k+'）':'・'+k)}
+function xmatch(c){if(!xc)return true;var p=xc.split(':');return +p[0]===c.g&&c.col===p.slice(1).join(':')}
+function xcChips(gs){var w=el('div');w.appendChild(el('small',null,'依校方課程查詢頁的類別分類，點一下只看該類'));var ch=el('div','chips');
+var b0=el('button','chip','全部 '+gs.reduce(function(n,g){return n+C.filter(function(c){return c.t===2&&c.g===g}).length},0));b0.setAttribute('aria-pressed',String(!xc));b0.onclick=function(){xc='';draw()};ch.appendChild(b0);
+gs.forEach(function(g){(SUBS[g]||[]).forEach(function(k){var n=C.filter(function(c){return c.t===2&&c.g===g&&c.col===k}).length;if(!n)return;var key=g+':'+k,b=el('button','chip',subLbl(g,k)+' '+n);b.setAttribute('aria-pressed',String(xc===key));b.onclick=function(){xc=key;draw()};ch.appendChild(b)})});
+w.appendChild(ch);return w}
+var RV=[['對未來的幫助',['很有幫助','有些幫助','幫助有限']],['理論與實務',['偏理論','理論與實務兼具','偏實務']],['課程負擔',['較輕','適中','較重']],['評分方式',['清楚','普通','不清楚']]];
+function hs(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h}
+var RVC={};
+function rv(c){if(RVC[c.id])return RVC[c.id];var h=hs(c.id)||1,r=function(){h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296};
+var n=Math.max(5,Math.round(c.cap*(0.3+r()*0.45))),d=RV.map(function(x,i){var w=[0,1,2].map(function(){return .35+r()*.5});if(i===0)w[0]+=.35;if(i===1)w[1]+=.3;if(i===2)w[1]+=.5;if(i===3)w[0]+=.45;var sm=w[0]+w[1]+w[2],q=w.map(function(v){return Math.round(v/sm*100)});q[0]+=100-q[0]-q[1]-q[2];if(i!==1){var mi=q.indexOf(Math.min.apply(null,q)),tmp=q[2];q[2]=q[mi];q[mi]=tmp}return q});
+return RVC[c.id]={n:n,d:d}}
+function rvTop(c,i){var q=rv(c).d[i],m=0;for(var j=1;j<3;j++)if(q[j]>q[m])m=j;return {o:RV[i][1][m],p:q[m]}}
+function rvBlock(c){var v=rv(c),w=el('div','ocard');w.appendChild(el('strong',null,'修課同學評價（示意資料，非真實評價）'));
+w.appendChild(el('small',null,'共 '+v.n+' 人填答（模擬）；只收選項，不收文字留言；填答不足 5 人不顯示。'));
+RV.forEach(function(x,i){var t=rvTop(c,i);w.appendChild(bar(x[0]+'：'+t.o,t.p,100,false));w.appendChild(el('small',null,x[1].map(function(o,j){return o+' '+v.d[i][j]+'%'}).join('｜')))});return w}
+function reviewSec(R){var S=sec('課後評價（修課同學填寫）');
+S.appendChild(el('p','sub','修過的課可以評價。全部用下拉選項填寫，沒有文字留言欄，避免情緒性用語；結果只以統計呈現給同學與學校。'));
+taken.forEach(function(id){var r=el('div','wrow'),g=el('div','grow');g.appendChild(el('strong',null,NAME[id]));
+var done=myRev[id];g.appendChild(el('small',null,done?'已送出：'+done.map(function(j,i){return RV[i][1][j]}).join('、'):'尚未評價'));r.appendChild(g);
+if(!done){var b=el('button','mini',revOpen[id]?'收起':'填寫評價');b.setAttribute('aria-label','填寫評價：'+NAME[id]);b.onclick=function(){revOpen[id]=!revOpen[id];draw()};r.appendChild(b)}
+S.appendChild(r);
+if(!done&&revOpen[id]){var f=el('div','ocard'),sel=[-1,-1,-1,-1],sub=el('button','btn fill','送出評價（示範）');sub.disabled=true;
+RV.forEach(function(x,i){var lb=el('label',null,x[0]);var se=el('select');se.setAttribute('aria-label',NAME[id]+' '+x[0]);var o0=el('option',null,'請選擇');o0.value='-1';se.appendChild(o0);x[1].forEach(function(o,j){var op=el('option',null,o);op.value=String(j);se.appendChild(op)});
+se.onchange=function(){sel[i]=Number(se.value);sub.disabled=sel.some(function(v){return v<0})};lb.appendChild(se);f.appendChild(lb)});
+sub.onclick=function(){myRev[id]=sel.slice();revOpen[id]=false;note='評價已送出（示範，不會真的送出）。';draw()};f.appendChild(sub);S.appendChild(f)}});
+R.appendChild(S)}
+var TKW={'會計財務':['會計','財務','金融','成本'],'行銷':['行銷','廣告','品牌'],'法律與人資':['法律','人資','勞','法'],'語言':['英文','英語','日文','外語','語言','法文'],'資料分析':['資料','數據','程式','AI','統計','分析'],'設計':['設計','創意'],'人文藝術':['人文','藝術','文學','音樂','哲學'],'社會永續':['永續','社會','都市'],'自然與環境':['環境','生物','海洋','自然'],'服務':['服務'],'運動健康':['運動','健康','體育']};
+var CHIPQ=['我想修行銷管理學程，有哪些課可以選','週五不想上課，幫我找行銷相關的課','我還缺博雅向度五、六','想修對未來有幫助、又不容易落選的專業課','想找負擔輕的運動課'];
+function newFq(){return {pg:'',days:{},tags:{},kind:'',per:'',mp:0,eng:false,mcr:0,sort:'prob',n:3}}
+function isFold(k,def){return fold[k]===undefined?!!def:fold[k]}
+function foldBtn(k,def,lbl){var f=isFold(k,def),b=el('button','mini',f?'展開'+(lbl||''):'收起');b.setAttribute('aria-expanded',String(!f));b.setAttribute('aria-label',(f?'展開':'收起')+'：'+k);b.onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();fold[k]=!f;draw()};return b}
+function viewBar(keys){var w=el('div','chips'),b=el('button','chip','精簡顯示');b.setAttribute('aria-pressed',String(compact));b.onclick=function(){compact=!compact;draw()};w.appendChild(b);
+if(keys.length){[['全部展開',false],['全部收起',true]].forEach(function(x){var c=el('button','chip',x[0]);c.onclick=function(){keys.forEach(function(k){fold[k]=x[1]});draw()};w.appendChild(c)})}return w}
+function foldify(a){if(!a.querySelectorAll)return;var hs=a.querySelectorAll('h2');for(var i=0;i<hs.length;i++){(function(h){var k='h:'+h.textContent.replace(/[（(].*$/,''),f=!!fold[k],b=el('button','mini',f?'展開':'收起');b.style.marginLeft='8px';b.setAttribute('aria-expanded',String(!f));b.setAttribute('aria-label',(f?'展開':'收起')+'區塊：'+h.textContent);b.onclick=function(){fold[k]=!f;draw()};h.appendChild(b);if(f){var n=h.nextElementSibling;while(n&&n.tagName!=='H2'){n.style.display='none';n=n.nextElementSibling}}})(hs[i])}}
+var DAYSN=['一','二','三','四','五'];
+function aiFind(f){var cs=cand(),pool=C.filter(function(x){return x.t!==0&&x.col!=='管'&&okAdd(x,cs)}),why=[];
+var nd=Object.keys(f.days).filter(function(k){return f.days[k]}).map(Number);
+if(nd.length){pool=pool.filter(function(x){return !slots(x).some(function(u){return nd.indexOf(u[0])>-1})});why.push('排除週'+nd.map(function(d){return DAYSN[d-1]}).join('、')+'有課')}
+var K={pro:'專業選修',gen:'通識',b5:'博雅向度五',b6:'博雅向度六',b56:'博雅向度五、六'};
+if(f.kind==='pro')pool=pool.filter(function(x){return x.t===1});else if(f.kind==='gen')pool=pool.filter(function(x){return x.t===2});else if(f.kind){var w5=f.kind==='b5'||f.kind==='b56',w6=f.kind==='b6'||f.kind==='b56';pool=pool.filter(function(x){return x.g===3&&((w5&&x.dim===5)||(w6&&x.dim===6))})}
+if(f.kind)why.push('類別：'+K[f.kind]);
+if(f.pg){pool=pool.filter(function(x){return pgCourse(x,f.pg)});why.push('屬於'+f.pg)}
+var tg=TAGS.filter(function(k){return f.tags[k]});if(tg.length){pool=pool.filter(function(x){return (TG[x.id]||[]).some(function(k){return tg.indexOf(k)>-1})});why.push('主題：'+tg.join('、'))}
+if(f.per==='am'){pool=pool.filter(function(x){return slots(x).every(function(u){return u[2]<=4})});why.push('節次 1–4')}
+if(f.per==='pm'){pool=pool.filter(function(x){return slots(x).every(function(u){return u[1]>=5})});why.push('節次 5 以後')}
+if(f.mp){pool=pool.filter(function(x){return prob(x)>=f.mp});why.push('選上機率 '+f.mp+'% 以上')}
+if(f.eng){pool=pool.filter(function(x){return /英語授課/.test(x.note||'')});why.push('英語授課')}
+if(f.mcr){pool=pool.filter(function(x){return x.cr<=f.mcr});why.push('單門最多 '+f.mcr+' 學分')}
+var SK={prob:function(x){return prob(x)},help:function(x){return rvTop(x,0).o==='很有幫助'?rvTop(x,0).p:rvTop(x,0).p/2},prac:function(x){return rv(x).d[1][1]},easy:function(x){return rv(x).d[2][0]}};
+var SN={prob:'選上機率',help:'對未來有幫助的比例',prac:'理論與實務兼具的比例',easy:'課程負擔較輕的比例'};
+pool.sort(function(a,b){return SK[f.sort](b)-SK[f.sort](a)});why.push('依'+SN[f.sort]+'排序');
+var seen={},top=pool.filter(function(x){if(seen[x.n])return false;seen[x.n]=1;return true}).slice(0,f.n||3);
+var dims=f.sort==='easy'?[2]:f.sort==='prac'?[1]:f.sort==='help'?[0]:[0,1];
+return {dims:dims,t:top.length?'依你的條件（'+why.join('；')+'），不和目前候選衝堂的課裡，推薦這 '+top.length+' 門：':'目前沒有符合條件、又不衝堂的課，試著放寬條件。',list:top}}
+function aiReply(t){var f=newFq(),any=false,re=/(?:週|星期|禮拜)([一二三四五])/g,m;
+if(/(不想|不要|避開|不上|沒課|空堂)/.test(t))while((m=re.exec(t))){f.days[DAYSN.indexOf(m[1])+1]=true;any=true}
+if(/博雅|向度/.test(t)){var t2=t.replace(/向度/g,''),w5=/[五5]/.test(t2),w6=/[六6]/.test(t2);f.kind=w5&&!w6?'b5':w6&&!w5?'b6':'b56';any=true}else if(/專業/.test(t)){f.kind='pro';any=true}else if(/通識/.test(t)){f.kind='gen';any=true}
+TAGS.forEach(function(k){if(TKW[k].some(function(w){return t.indexOf(w)>-1})){f.tags[k]=true;any=true}});
+if(/(有幫助|實用|未來)/.test(t)){f.sort='help';any=true}else if(/(實務)/.test(t)){f.sort='prac';any=true}else if(/(輕鬆|負擔輕|不累|涼)/.test(t)){f.sort='easy';any=true}
+if(/(好選|不容易落選|穩|選得上|機率高)/.test(t)){f.mp=50;any=true}
+if(/英語授課|全英/.test(t)){f.eng=true;any=true}
+if(/學程/.test(t)){f.pg=PGN.filter(function(n){return t.indexOf(n.replace('學程',''))>-1})[0]||PGM.name;any=true}
+if(!any)return {dims:[0,1],t:'我可以依「星期」、「主題」、「類別」、「博雅向度」、「選上機率」和「同學評價」幫你找課；也可以展開下面的「進階條件」自己勾選。例如：週五不想上課、想修行銷、還缺博雅向度五。',list:[]};
+return aiFind(f)}
+function fSum(f){var p=[],nd=Object.keys(f.days).filter(function(k){return f.days[k]});if(nd.length)p.push('不上課：週'+nd.map(function(d){return DAYSN[d-1]}).join('、'));
+var K={pro:'專業選修',gen:'通識',b5:'博雅向度五',b6:'博雅向度六',b56:'博雅向度五、六'};if(f.kind)p.push(K[f.kind]);if(f.pg)p.push('學程：'+f.pg);var tg=TAGS.filter(function(k){return f.tags[k]});if(tg.length)p.push('主題：'+tg.join('、'));
+if(f.per)p.push(f.per==='am'?'節次 1–4':'節次 5 以後');if(f.mp)p.push('機率 '+f.mp+'% 以上');if(f.eng)p.push('英語授課');if(f.mcr)p.push('單門最多 '+f.mcr+' 學分');p.push('排序：'+{prob:'選上機率',help:'對未來有幫助',prac:'理論與實務兼具',easy:'負擔較輕'}[f.sort]);p.push('推薦 '+f.n+' 門');return p.join('；')}
+function fch(L,label,opts,isOn,onClick){L.appendChild(el('small',null,label));var w=el('div','chips');opts.forEach(function(o){var b=el('button','chip',o[1]);b.setAttribute('aria-pressed',String(isOn(o[0])));b.onclick=function(){onClick(o[0]);draw()};w.appendChild(b)});L.appendChild(w)}
+function aiForm(L){var f=fq,bx=el('div','ocard');
+fch(bx,'不想上課的星期（可複選）',DAYSN.map(function(d,i){return [i+1,'週'+d]}),function(v){return !!f.days[v]},function(v){f.days[v]=!f.days[v]});
+fch(bx,'類別',[['','不限'],['pro','專業選修'],['gen','通識'],['b5','博雅向度五'],['b6','博雅向度六'],['b56','博雅向度五、六']],function(v){return f.kind===v},function(v){f.kind=v});
+fch(bx,'學程',[['','不限']].concat(PGN.map(function(n){return [n,n]})),function(v){return f.pg===v},function(v){f.pg=v});
+fch(bx,'主題（可複選）',TAGS.map(function(k){return [k,k]}),function(v){return !!f.tags[v]},function(v){f.tags[v]=!f.tags[v]});
+fch(bx,'節次',[['','不限'],['am','1–4 節'],['pm','5 節以後']],function(v){return f.per===v},function(v){f.per=v});
+fch(bx,'選上機率',[[0,'不限'],[50,'50% 以上'],[80,'80% 以上']],function(v){return f.mp===v},function(v){f.mp=v});
+fch(bx,'單門學分上限',[[0,'不限'],[2,'2 學分以內'],[3,'3 學分以內']],function(v){return f.mcr===v},function(v){f.mcr=v});
+fch(bx,'授課語言',[[false,'不限'],[true,'僅英語授課']],function(v){return f.eng===v},function(v){f.eng=v});
+fch(bx,'排序依據',[['prob','選上機率'],['help','對未來有幫助'],['prac','理論與實務兼具'],['easy','課程負擔較輕']],function(v){return f.sort===v},function(v){f.sort=v});
+fch(bx,'推薦門數',[[3,'3 門'],[5,'5 門']],function(v){return f.n===v},function(v){f.n=v});
+var tl=el('div','tools'),go=el('button','btn fill','依條件找課'),cl=el('button','btn','清除條件');go.onclick=function(){chat.push({r:'u',t:'進階條件｜'+fSum(f)});var r=aiFind(f);chat.push({r:'a',t:r.t,list:r.list,dims:r.dims});draw()};cl.onclick=function(){fq=newFq();draw()};tl.appendChild(go);tl.appendChild(cl);bx.appendChild(tl);L.appendChild(bx)}
+function chatPage(L){L.appendChild(el('p','note','示範版：助理以規則解讀你的需求，並用本系統的課程、機率與同學評價資料回答，不是即時 AI 模型；正式版接大型語言模型，仍以學校資料為準。'));
+var ch=el('div','chips');CHIPQ.forEach(function(q){var b=el('button','chip',q);b.onclick=function(){sendChat(q)};ch.appendChild(b)});L.appendChild(ch);
+L.appendChild(el('h2',null,'進階條件'));aiForm(L);L.appendChild(el('h2',null,'對話'));
+chat.forEach(function(m){if(m.r==='u'){var u=el('div','note','你：'+m.t);L.appendChild(u)}else{var a=el('div','ok','助理：'+m.t);L.appendChild(a);m.list.forEach(function(c){var w=el('div','wrow'),g=el('div','grow');g.appendChild(el('strong',null,c.n));g.appendChild(el('small',null,T[c.t]+'｜'+c.te+'｜'+when(c)+'｜'+c.cr+' 學分'));var pr=prob(c);g.appendChild(el('small',null,'選上機率約 '+pr+'%（模擬）'+(pr<50?'，偏低，建議同時排備案':'')+'｜同學評價（示意）：'+m.dims.map(function(i){var t0=rvTop(c,i);return i===2?'課程負擔「較輕」'+rv(c).d[2][0]+'%':RV[i][0]+'「'+t0.o+'」'+t0.p+'%'}).join('、')));w.appendChild(g);w.appendChild(addBtn(c));L.appendChild(w)})}});
+var row=el('div','tools'),inp=el('input');inp.type='text';inp.placeholder='例如：週三不想上課，想補博雅向度六';inp.value=chatIn;inp.setAttribute('aria-label','對 AI 選課助理說出需求');inp.style.flex='1';inp.oninput=function(){chatIn=inp.value};inp.onkeydown=function(e){if(e.key==='Enter')sendChat(inp.value)};
+var sb=el('button','btn fill','送出');sb.onclick=function(){sendChat(inp.value)};row.appendChild(inp);row.appendChild(sb);L.appendChild(row)}
+function sendChat(t){t=(t||'').trim();if(!t)return;chat.push({r:'u',t:t});var r=aiReply(t);chat.push({r:'a',t:r.t,list:r.list,dims:r.dims});chatIn='';draw()}
 function swap(i,j){var t=wish[i];wish[i]=wish[j];wish[j]=t;flash='';note='';draw()}
-function stage2(L){var inp=el('input');inp.type='search';inp.placeholder='搜尋課名或老師';inp.value=q;inp.setAttribute('aria-label','搜尋課程');
+function stage2(L){var inp=el('input');inp.type='search';inp.placeholder='搜尋課號、課名或老師';inp.value=q;inp.setAttribute('aria-label','搜尋課程');
 var ch=el('div','chips'),fv=[-1,1,2];['全部','專業選修','通識'].forEach(function(n,i){var b=el('button','chip',n);b.setAttribute('aria-pressed',String(filt===fv[i]));b.onclick=function(){filt=fv[i];draw()};ch.appendChild(b)});
+var hc=el('button','chip','排除衝堂課');hc.setAttribute('aria-pressed',String(hideClash));hc.onclick=function(){hideClash=!hideClash;draw()};ch.appendChild(hc);
 var list=el('div','list');
-function fill(){list.innerHTML='';C.filter(function(c){return c.t!==0&&(filt<0||c.t===filt)&&(!q||c.n.indexOf(q)>-1||c.te.indexOf(q)>-1)}).forEach(function(c){
+function fill(){list.innerHTML='';C.filter(function(c){return c.t!==0&&(filt<0||c.t===filt)&&xmatch(c)&&(!q||c.n.indexOf(q)>-1||c.te.indexOf(q)>-1||c.id.indexOf(q.toUpperCase())>-1)&&!(hideClash&&cand().some(function(y){return y!==c&&clash(c,y)}))}).forEach(function(c){
 var ix=wish.indexOf(c.id),ok=met(c),x=el('div','course');x.setAttribute('role','button');x.tabIndex=0;x.draggable=true;x.setAttribute('aria-label',c.n+'，點一下加入志願，或拖曳到志願序');x.ondragstart=function(e){drag={id:c.id};try{e.dataTransfer.setData('text/plain',c.id);e.dataTransfer.effectAllowed='move'}catch(_){}};x.ondragend=function(){drag=null};x.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();x.onclick()}};x.setAttribute('aria-pressed',String(ix>-1));if(!ok)x.classList.add('clash');
-var l=el('div');l.appendChild(el('strong',null,c.n));l.appendChild(el('small',null,T[c.t]+(c.t===2?'・'+G[c.g]:'')+'｜'+c.te+'｜'+when(c)));l.appendChild(el('small',null,probText(c)));x.appendChild(l);
-x.appendChild(el('span','tag',!ok?'先修未過':ix>-1?'志願 '+(ix+1):c.cr+' 學分'));
-x.onclick=function(){note='';if(ix>-1){wish.splice(ix,1);flash=''}else if(!ok){flash='「'+c.n+'」需先修過「'+NAME[c.pre]+'」，目前無法加入志願。'}else if(wish.length>=20){flash='志願序最多 20 門。'}else{wish.push(c.id);flash=''}draw()};var it=el('div','citem'),rw=el('div','crowx');rw.appendChild(x);rw.appendChild(outBtn(c));it.appendChild(rw);if(openO[c.id])it.appendChild(outCard(c));list.appendChild(it)});
+var l=el('div');l.appendChild(el('strong',null,c.n));if(compact){l.appendChild(el('small',null,when(c)+'｜'+c.te+'｜'+probText(c)))}else{l.appendChild(el('small',null,meta(c)+'｜'+T[c.t]+(c.t===2?'・'+G[c.g]+colLbl(c):'')+'｜'+c.te));l.appendChild(el('small',null,when(c)+'｜限修 '+c.cap+'｜點選 '+demand(c)+'（模擬）'));if(c.note)l.appendChild(el('small',null,noteLn(c)));l.appendChild(el('small',null,probText(c)))}var rb=remBox(c);if(rb)l.appendChild(rb);x.appendChild(l);
+x.appendChild(el('span','tag',!ok?(yrMsg(c)?'限修不符':'先修未過'):ix>-1?'志願 '+(ix+1):c.cr+' 學分'));
+x.onclick=function(){note='';if(ix>-1){wish.splice(ix,1);flash=''}else if(!ok){flash='「'+c.n+'」需先修過「'+NAME[c.pre]+'」，目前無法加入志願。'}else if(wish.length>=20){flash='志願序最多 20 門。'}else{wish.push(c.id);flash=''}draw()};var it=el('div','citem'),rw=el('div','crowx');rw.appendChild(x);rw.appendChild(outBtn(c));rw.appendChild(cmpBtn(c));it.appendChild(rw);if(openO[c.id])it.appendChild(outCard(c));list.appendChild(it)});
 if(!list.children.length)list.appendChild(el('p','note','找不到符合的課程，試試其他關鍵字或選「全部」。'))}
-inp.oninput=function(){q=inp.value.trim();fill()};fill();L.appendChild(inp);L.appendChild(ch);L.appendChild(list);
+inp.oninput=function(){q=inp.value.trim();fill()};fill();L.appendChild(inp);L.appendChild(ch);L.appendChild(xcChips([2,1,0,5]));L.appendChild(viewBar([]));var lh=el('div','tools');lh.appendChild(el('strong',null,'課程清單'));lh.appendChild(foldBtn('list',false));L.appendChild(lh);if(!isFold('list',false))L.appendChild(list);
 var h=el('h2',null,'我的志願序（'+wish.length+' / 20）');h.style.marginTop='16px';L.appendChild(h);
 wish.forEach(function(id,i){var c=byId(id),bad=confl(i),r=el('div','wrow'+(bad?' clash':''));r.appendChild(el('span','num',String(i+1)));
 r.draggable=true;r.ondragstart=function(){drag={id:id}};r.ondragend=function(){drag=null};dz(r,function(did){addWishAt(did,i)});var g=el('div','grow');g.appendChild(el('strong',null,c.n));g.appendChild(el('small',null,T[c.t]+'｜'+when(c)+(bad?'｜'+bad:'')));g.appendChild(el('small',null,probText(c)));r.appendChild(g);
@@ -247,13 +710,13 @@ var d=el('button','mini','↓');d.setAttribute('aria-label','志願下移：'+c.
 var x=el('button','mini','移除');x.setAttribute('aria-label','移除志願：'+c.n);x.onclick=function(){wish.splice(i,1);flash='';note='';draw()};
 r.appendChild(u);r.appendChild(d);r.appendChild(x);L.appendChild(r)});var dr=el('div','dropz',wish.length?'拖曳課程到這裡，加到志願序最後':'把上方課程拖曳到這裡，或點一下課程加入；越前面越優先');dz(dr,function(did){addWishAt(did)});L.appendChild(dr)}
 function keepSec(R){var S=sec('必修保留確認');S.appendChild(el('p','sub','每階段前先勾選保留，才有必修的優先加選權；未勾選視同未修。'));
-var ch=el('div','chips');C.filter(function(c){return c.t===0}).forEach(function(c){var b=el('button','chip',(keep[c.id]?'已保留｜':'未保留｜')+c.n);b.setAttribute('aria-pressed',String(!!keep[c.id]));b.onclick=function(){keep[c.id]=!keep[c.id];flash='';note='';draw()};ch.appendChild(b)});
-S.appendChild(ch);S.appendChild(el('p','sub','已修：'+taken.map(function(i){return NAME[i]}).join('、')));R.appendChild(S)}
+if(YEAR===1)S.appendChild(el('p','note','大一的必修課程本版未收錄，示範身分請切換到大二以上看必修保留。'));var ch=el('div','chips');C.filter(function(c){return c.t===0&&YEAR>1}).forEach(function(c){var b=el('button','chip',(keep[c.id]?'已保留｜':'未保留｜')+c.n);b.setAttribute('aria-pressed',String(!!keep[c.id]));b.onclick=function(){keep[c.id]=!keep[c.id];flash='';note='';draw()};ch.appendChild(b)});
+S.appendChild(ch);S.appendChild(el('p','sub','已修：'+(taken.length?taken.map(function(i){return NAME[i]}).join('、'):'無')));R.appendChild(S)}
 function checkSec(R){var S=sec('檢查結果'),cs=cand(),tot=cs.reduce(function(s,c){return s+c.cr},0),w=[];
 if(flash)w.push(flash);
 G.forEach(function(n,i){if(catSum(i)>100)w.push('「'+n+'」已分配 '+catSum(i)+' 點，超過 100 點。')});
 pairs(cs).forEach(function(x){w.push('衝堂：'+x[0].n+' 和 '+x[1].n+'（'+when(x[0])+'）。衝堂科目無法同時選上。')});
-C.filter(function(c){return c.t===0&&!keep[c.id]}).forEach(function(c){w.push('「'+c.n+'」未勾選保留，視同未修，會失去必修優先權。')});
+C.filter(function(c){return c.t===0&&YEAR>1&&!keep[c.id]}).forEach(function(c){w.push('「'+c.n+'」未勾選保留，視同未修，會失去必修優先權。')});
 if(tot>MAX)w.push('若全部選上共 '+tot+' 學分，超過 '+MAX+' 學分上限，需申請超修。');
 if(tot<MIN)w.push('目前候選學分 '+tot+'，低於學則下限 '+MIN+'，建議多填志願。');
 S.appendChild(bar('候選學分（下限 '+MIN+'、上限 '+MAX+'）',tot,MAX,tot>MAX));var sp=el('div');sp.style.height='10px';S.appendChild(sp);
@@ -272,24 +735,24 @@ function ok(){note='已複製，可對照到校方選課系統填寫：'+show;dr
 try{navigator.clipboard.writeText(txt).then(ok,no)}catch(e){no()}}
 function gridSec(R){var K=sec('候選課表');K.appendChild(el('p','sub','含已保留的必修、有配點的通識，以及志願序中的課。可把課程拖曳到這裡加入志願。'));dz(K,function(did){addWishAt(did)});var cs=cand(),bd={};
 pairs(cs).forEach(function(x){bd[x[0].id]=bd[x[1].id]=1});var w=el('div','tw'),tb=el('table'),h=el('tr');h.appendChild(el('th'));DAYS.forEach(function(d){h.appendChild(el('th',null,'週'+d))});tb.appendChild(h);
-for(var r=1;r<=9;r++){var tr=el('tr');tr.appendChild(el('td',null,r));for(var d=1;d<=5;d++){var td=el('td');cs.filter(function(c){return c.d===d&&r>=c.p[0]&&r<=c.p[1]}).forEach(function(c){td.appendChild(el('div','cell t'+c.t+(bd[c.id]?' bad':''),r===c.p[0]?c.n:''))});tr.appendChild(td)}tb.appendChild(tr)}
+for(var r=1;r<=9;r++){var tr=el('tr');tr.appendChild(el('td',null,r));for(var d=1;d<=5;d++){var td=el('td');cs.filter(function(c){return slots(c).some(function(u){return u[0]===d&&r>=u[1]&&r<=u[2]})}).forEach(function(c){var sl=slots(c).filter(function(u){return u[0]===d&&r>=u[1]&&r<=u[2]})[0];td.appendChild(el('div','cell t'+c.t+(bd[c.id]?' bad':''),r===sl[1]?c.n:''))});tr.appendChild(td)}tb.appendChild(tr)}
 w.appendChild(tb);K.appendChild(w);var tl=el('div','tools');
 var E=el('button','btn fill','匯出選課內容');E.onclick=doExport;
 var X=el('button','btn','清空點數與志願');X.onclick=function(){pts={};wish=[];flash='';note='';draw()};
 var Z=el('button','btn','重置展示');Z.onclick=function(){resetAll();draw()};
 tl.appendChild(E);tl.appendChild(X);tl.appendChild(Z);K.appendChild(tl);R.appendChild(K)}
 function student(a){var L=sec(''),ch=el('div','chips');
-['初選 1：通識點數','初選 2／加退選：志願序'].forEach(function(n,i){var b=el('button','chip',n);b.setAttribute('aria-pressed',String(stage===i));b.onclick=function(){stage=i;flash='';note='';draw()};ch.appendChild(b)});
-var yc=el('div','chips');[2,3,4].forEach(function(y){var b=el('button','chip','示範身分：大'+['','','二','三','四'][y]);b.setAttribute('aria-pressed',String(YEAR===y));b.onclick=function(){YEAR=y;draw()};yc.appendChild(b)});L.appendChild(yc);L.appendChild(ch);L.appendChild(el('p','sub',stage===0?'通識課各類最多填三門、合計 100 點，點數越高越優先。專業課不配點。':'通識與專業共用一份志願序，最多 20 門、不可重複，志願越前面越優先。'));
-L.appendChild(el('p','note','機率為模擬估算。「只看人數」＝名額 ÷ 點選人數；「依你的點數／年級」另外考慮點數高低與年級優先順序。正式版需學校提供點數與名額資料。'));(stage===0?stage1:stage2)(L);a.appendChild(L);
-var R=el('div');R.style.cssText='display:grid;gap:16px;align-content:start';keepSec(R);checkSec(R);gridSec(R);a.appendChild(R)}
+['初選 1：通識點數','初選 2／加退選：志願序','畢業進度與推薦','AI 選課助理','學程規劃'].forEach(function(n,i){var b=el('button','chip',n);b.setAttribute('aria-pressed',String(stage===i));b.onclick=function(){stage=i;flash='';note='';draw()};ch.appendChild(b)});
+var yc=el('div','chips');[1,2,3,4].forEach(function(y){var b=el('button','chip','示範身分：大'+['','一','二','三','四'][y]);b.setAttribute('aria-pressed',String(YEAR===y));b.onclick=function(){setYear(y);flash='';draw()};yc.appendChild(b)});L.appendChild(yc);L.appendChild(el('p','note','示範系所：企管系。課程備註中的限修條件（限大二以上、限醫學院、限非某系、須甄選）會自動檢查，不符合就不能加入；「建議英文程度」只是提醒。'));L.appendChild(ch);L.appendChild(el('p','sub',stage===0?'通識課各類最多填三門、合計 100 點，點數越高越優先。專業課不配點。':stage===1?'通識與專業共用一份志願序，最多 20 門、不可重複，志願越前面越優先。':stage===2?'看看還缺哪些學分，再依興趣與目標挑課，加入志願序。':stage===3?'用一句話說出需求，助理從候選課表之外、不衝堂的課裡推薦。':'選一個學程，看還缺哪些學分和課，再把課直接加入志願序。'));
+L.appendChild(el('p','note','課號 BM、GEAE、GEAI、GEAIE、GEAP、GENL、GEEN、GESP、GEPE、GESL 開頭的課，課名、老師、時間、限修取自中山大學 115 上課程查詢。機率為模擬估算。「只看人數」＝名額 ÷ 點選人數；「依你的點數／年級」另外考慮點數高低與年級優先順序。正式版需學校提供點數與名額資料。'));(stage===0?stage1:stage===1?stage2:stage===2?progPage:stage===3?chatPage:pgPage)(L);a.appendChild(L);
+var R=el('div');R.style.cssText='display:grid;gap:16px;align-content:start';keepSec(R);checkSec(R);altSec(R);cmpSec(R);planSec(R);reviewSec(R);gridSec(R);a.appendChild(R)}
 function mkApps(){return [
 {id:1,who:'學生 A（大二）',type:'超修學分',desc:'本學期 25 學分，申請再超修 1 科（3 學分）',k:'over',n:1,st:'待處理'},
 {id:2,who:'學生 B（大三）',type:'超修學分',desc:'申請超修 3 科',k:'over',n:3,st:'待處理'},
 {id:3,who:'學生 C（大二）',type:'棄選',desc:'棄選 1 科（3 學分），棄選後 18 學分',k:'drop',n:1,after:18,floor:15,st:'待處理'},
 {id:4,who:'學生 D（大三）',type:'棄選',desc:'棄選 1 科（3 學分），棄選後 13 學分',k:'drop',n:1,after:13,floor:15,st:'待處理'},
 {id:5,who:'學生 E（大四）',type:'棄選',desc:'棄選 1 科（3 學分），棄選後 12 學分',k:'drop',n:1,after:12,floor:9,st:'待處理'},
-{id:6,who:'學生 F（大一）',type:'選課異常處理',desc:'加選未選上的必修課「微積分（二）」',k:'exc',cond:'must',st:'待處理'},
+{id:6,who:'學生 F（大二）',type:'選課異常處理',desc:'加選未選上的必修課「統計學（一）」',k:'exc',cond:'must',st:'待處理'},
 {id:7,who:'學生 G（大三）',type:'選課異常處理',desc:'額滿未選上，但已到堂上課，任課教師同意加選',k:'exc',cond:'teacher',st:'待處理'}]}
 function chk(a){
 if(a.k==='over')return a.n<=2?{s:'ok',m:'超修 '+a.n+' 科，在一至二科的範圍內'}:{s:'bad',m:'超修 '+a.n+' 科，超過一至二科的範圍'};
@@ -315,18 +778,22 @@ C.forEach(function(c){var d=demand(c);tot+=d;if(d>c.cap)hot++;else if(d>=c.cap*0
 var c2=el('div','cards');[['開課數',C.length],['超額課程',hot],['接近額滿',near],['預選總人次',tot]].forEach(function(x){var c=el('div','card');c.appendChild(el('b',null,String(x[1])));c.appendChild(el('span',null,x[0]));c2.appendChild(c)});S.appendChild(c2);
 S.appendChild(el('p','sub','預選人數為模擬資料，會隨學生端的選擇變動；正式版彙整同學在規劃期的選課意向。'));
 var w=el('div','tw'),t=el('table','dt'),h=el('tr');['課程','類別','預選 / 名額','建議'].forEach(function(x){h.appendChild(el('th',null,x))});t.appendChild(h);
-C.slice().sort(function(p1,p2){return demand(p2)/p2.cap-demand(p1)/p1.cap}).forEach(function(c){var d=demand(c),r=el('tr');r.appendChild(el('td',null,c.n));r.appendChild(el('td',null,T[c.t]+(c.t===2?'・'+G[c.g]:'')));
+C.slice().sort(function(p1,p2){return demand(p2)/p2.cap-demand(p1)/p1.cap}).forEach(function(c){var d=demand(c),r=el('tr');r.appendChild(el('td',null,c.n));r.appendChild(el('td',null,T[c.t]+(c.t===2?'・'+G[c.g]+colLbl(c):'')));
 var td=el('td'),b=el('div','dbar'),i=el('i',d>c.cap*0.95?'hot':d<15?'cold':'');i.style.width=Math.min(100,d/c.cap*100)+'%';b.appendChild(i);td.appendChild(b);td.appendChild(el('small',null,d+' / '+c.cap));r.appendChild(td);
 var o=d>c.cap?['b-r','超額：評估擴增名額或加開班別']:d>=c.cap*0.95?['b-y','接近額滿']:d<15?['b-y','預選人數偏低']:['b-g','正常'],tg=el('td');tg.appendChild(el('span','badge '+o[0],o[1]));r.appendChild(tg);t.appendChild(r)});
 w.appendChild(t);S.appendChild(w);a.appendChild(S);
-var X=sec('擴充模組（第二階段）');X.className+=' full';X.appendChild(el('p','sub','同一個平台逐步加上校方需要的功能，以下為示範，資料為模擬。'));
+var X=sec('擴充模組（第二階段）');X.className+=' full';X.appendChild(el('p','sub','同一個系統逐步加上校方需要的功能，以下為示範，資料為模擬。'));
 var eg=el('div','stats');[['資訊工程學系',58],['電機工程學系',41],['企業管理學系',73]].forEach(function(r){eg.appendChild(bar(r[0]+' 教學意見調查填答進度',r[1],100,false))});X.appendChild(eg);
 var tl=el('div','tools'),nb=el('button','btn','提醒未填答同學（示範）');nb.onclick=function(){nudged=true;draw()};tl.appendChild(nb);X.appendChild(tl);
 if(nudged){var nn=el('div','ok','已排程提醒未填答的同學（示範，不會實際發送）。');nn.style.marginTop='10px';X.appendChild(nn)}
+var rw=el('div');rw.appendChild(el('strong',null,'課後評價彙整（示意資料）'));rw.appendChild(el('small',null,'同學只填下拉選項，系統彙整成統計，與教學意見調查並列；沒有文字留言，也不顯示個別填答。'));
+var rt=el('table','dt'),rh=el('tr');['課程','填答人數','對未來有幫助','理論與實務兼具','負擔適中'].forEach(function(x){rh.appendChild(el('th',null,x))});rt.appendChild(rh);
+['BM341','BM316','GEEN116','GEAI1601'].forEach(function(id){var c=byId(id),v=rv(c),r2=el('tr');r2.appendChild(el('td',null,c.n));r2.appendChild(el('td',null,String(v.n)));r2.appendChild(el('td',null,v.d[0][0]+'%'));r2.appendChild(el('td',null,v.d[1][1]+'%'));r2.appendChild(el('td',null,v.d[2][1]+'%'));rt.appendChild(r2)});
+var rwrap=el('div','tw');rwrap.appendChild(rt);rw.appendChild(rwrap);X.appendChild(rw);
 X.appendChild(el('p','note','畢業審查：依畢業規則自動比對學分，系辦人員只處理例外案件。（規劃中）'));a.appendChild(X)}
 function drawTabs(){var t=document.getElementById('tabs');t.innerHTML='';
 ['學生端','校方管理端'].forEach(function(n,i){var b=el('button','tab',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',String(role===i));b.onclick=function(){role=i;draw()};t.appendChild(b)})}
-function draw(){drawTabs();var a=document.getElementById('app');a.innerHTML='';[student,admin][role](a)}
+function draw(){drawTabs();var a=document.getElementById('app');a.innerHTML='';[student,admin][role](a);foldify(a)}
 draw();
 </script>
 </body>
